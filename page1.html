@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multimedia Noise and Degradation | Group 02</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --secondary: #2563eb;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  nav {
+    background: var(--primary);
+    padding: 1rem 5%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  nav .brand { color: #fff; font-weight: 700; font-size: 1.1rem; text-decoration: none; }
+  nav .links { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+  nav .links a { color: #e2e8f0; text-decoration: none; font-size: 0.9rem; padding: 0.3rem 0.6rem; border-radius: 4px; }
+  nav .links a:hover, nav .links a.active { background: var(--secondary); color: #fff; }
+
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    color: #fff;
+    padding: 4rem 5%;
+    text-align: center;
+  }
+  header h1 { font-size: 2.2rem; margin-bottom: 0.8rem; }
+  header p { font-size: 1.05rem; opacity: 0.9; max-width: 700px; margin: 0 auto; }
+
+  main { max-width: 1100px; margin: 2.5rem auto; padding: 0 5%; }
+  section { margin-bottom: 3rem; }
+  h2 { font-size: 1.5rem; color: var(--primary); margin-bottom: 1rem; border-left: 4px solid var(--secondary); padding-left: 0.8rem; }
+  h3 { font-size: 1.15rem; color: var(--text); margin: 1.2rem 0 0.5rem; }
+  p { margin-bottom: 0.8rem; }
+  a { color: var(--secondary); }
+  a:hover { color: var(--primary); }
+
+  .info-box {
+    background: var(--card-bg);
+    padding: 1.8rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+  }
+  .info-box ol, .info-box ul { margin-left: 1.5rem; margin-top: 0.8rem; }
+  .info-box li { margin-bottom: 0.8rem; }
+  .info-box > :last-child { margin-bottom: 0; }
+
+  .meta { color: var(--muted); font-size: 0.95rem; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin: 1rem 0;
+  }
+  th, td { padding: 0.9rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); font-size: 0.93rem; }
+  th { background: #f1f5f9; color: var(--primary); font-weight: 600; }
+  .table-wrap { overflow-x: auto; }
+
+  figure { margin: 1.5rem 0; text-align: center; background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.2rem; }
+  figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.5rem; }
+  svg { max-width: 100%; height: auto; }
+
+  .box { background: var(--card-bg); border: 1px solid var(--border); border-left: 4px solid var(--secondary); border-radius: 8px; padding: 1.2rem 1.5rem; }
+  .formula { text-align: center; font-size: 1.3rem; font-weight: 600; color: var(--primary); margin: 1rem 0; }
+
+  hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0 1rem; }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    background: #e2e8f0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 3rem;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="brand">Multimedia Team 02</a>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="page1.html" class="active">1. Noise</a>
+    <a href="page2.html">2. Traditional</a>
+    <a href="page3.html">3. AI Restoration</a>
+    <a href="page4.html">4. Audio</a>
+    <a href="1140328video-denoising.html">5. Video</a>
+    <a href="page6.html">6. Evaluation</a>
+    <a href="resources.html">Resource Library</a>
+  </div>
+</nav>
+
+<header>
+  <h1>Multimedia Noise and Degradation</h1>
+  <p>Topic 2: Multimedia Denoising and Restoration · Section 1</p>
+  <p style="margin-top:0.6rem; font-size:0.95rem;">
+    Author: [呂飛霏] ([1140359]) · Section owner: Multimedia Noise and Degradation · Group [2]
+  </p>
+</header>
+
+<main>
+
+<section>
+<h2>1. Overview</h2>
+<div class="info-box">
+<p>
+  Every image, audio clip, or video goes through a chain: <strong>capture &rarr; digitization &rarr;
+  compression &rarr; transmission &rarr; display</strong>. At each step the signal can lose information
+  or pick up unwanted components. Any such unwanted change is called <em>degradation</em>.
+  A widely used simplified model is:
+</p>
+<p class="formula">g = H(f) + n</p>
+<p>
+  Here <em>f</em> is the original signal, <em>H</em> is a degrading operation such as blur, <em>n</em> is
+  additive noise, and <em>g</em> is what we actually observe (Gonzalez &amp; Woods, 2018, Ch. 5).
+  Restoration tries to estimate <em>f</em> from <em>g</em>. Identifying <strong>which</strong> degradation
+  happened comes first, because each type needs a different remedy.
+</p>
+</div>
+</section>
+
+<section>
+<h2>2. Core Ideas</h2>
+
+<h3>2.1 Types of noise</h3>
+<p>
+  <strong>Gaussian noise</strong> consists of random variations whose values follow a bell-shaped (normal)
+  distribution. It mainly comes from electronic and thermal noise in circuits and looks like fine grain
+  spread over the whole image.
+</p>
+<p>
+  <strong>Impulse (salt-and-pepper) noise</strong> turns a small number of pixels fully black or fully white,
+  while the rest stay correct. Typical causes are bit errors during transmission and faulty sensor pixels.
+</p>
+<p>
+  <strong>Sensor noise</strong> in real cameras is a mixture. Photon <em>shot noise</em> follows a Poisson
+  distribution, so its variance depends on brightness; the remaining electronic noise is roughly Gaussian
+  (Foi et al., 2008). Noise becomes more visible in low light and at high ISO.
+</p>
+<p>
+  <strong>Audio noise</strong> includes background sounds (fans, traffic), electronic hiss, and mains hum at
+  50/60 Hz. Unlike most image noise, it often overlaps the useful speech in both time and frequency,
+  which makes it harder to remove.
+</p>
+
+<h3>2.2 Other degradations</h3>
+<p>
+  <strong>Blur</strong> is caused by camera motion or defocus. It is not random; it spreads each point over its
+  neighbors (the <em>H</em> in the model). Undoing it is called <em>deblurring</em>.
+</p>
+<p>
+  <strong>Compression artifacts</strong> appear because lossy codecs discard information on purpose. JPEG divides
+  an image into 8&times;8 blocks and quantizes their DCT coefficients (ITU-T T.81, 1992). At high compression
+  this creates visible <strong>blocking</strong> and <strong>ringing</strong> around edges.
+</p>
+
+<h3>2.3 Where degradation comes from</h3>
+<div class="table-wrap">
+<table>
+  <tr><th>Stage</th><th>Example causes</th><th>Resulting degradation</th></tr>
+  <tr><td>Acquisition</td><td>Low light, high ISO, sensor heat, shaky hands, cheap microphone</td><td>Sensor noise, motion blur, hiss</td></tr>
+  <tr><td>Processing / storage</td><td>Lossy compression at low bitrate</td><td>Blocking, ringing, banding</td></tr>
+  <tr><td>Transmission</td><td>Bit errors, packet loss</td><td>Impulse noise, missing blocks, audio dropouts</td></tr>
+</table>
+</div>
+
+<figure>
+  <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img"
+       aria-label="Taxonomy of multimedia degradation: noise, blur, and compression artifacts with their subtypes">
+    <g font-family="sans-serif" text-anchor="middle">
+      <rect x="270" y="15" width="220" height="44" rx="6" fill="#1e3a8a"/>
+      <text x="380" y="43" font-size="16" fill="#fff" font-weight="bold">Multimedia Degradation</text>
+
+      <g stroke="#64748b" stroke-width="2" fill="none">
+        <line x1="380" y1="59" x2="380" y2="85"/>
+        <line x1="130" y1="85" x2="630" y2="85"/>
+        <line x1="130" y1="85" x2="130" y2="105"/>
+        <line x1="380" y1="85" x2="380" y2="105"/>
+        <line x1="630" y1="85" x2="630" y2="105"/>
+      </g>
+
+      <rect x="50"  y="105" width="160" height="40" rx="6" fill="#2563eb"/>
+      <rect x="300" y="105" width="160" height="40" rx="6" fill="#2563eb"/>
+      <rect x="550" y="105" width="160" height="40" rx="6" fill="#2563eb"/>
+      <text x="130" y="130" font-size="15" fill="#fff">Random noise</text>
+      <text x="380" y="130" font-size="15" fill="#fff">Blur</text>
+      <text x="630" y="130" font-size="15" fill="#fff">Compression artifacts</text>
+
+      <g stroke="#64748b" stroke-width="1.5" fill="none">
+        <line x1="130" y1="145" x2="130" y2="165"/>
+        <line x1="40"  y1="165" x2="220" y2="165"/>
+        <line x1="40"  y1="165" x2="40"  y2="180"/>
+        <line x1="100" y1="165" x2="100" y2="180"/>
+        <line x1="160" y1="165" x2="160" y2="180"/>
+        <line x1="220" y1="165" x2="220" y2="180"/>
+        <line x1="380" y1="145" x2="380" y2="165"/>
+        <line x1="330" y1="165" x2="430" y2="165"/>
+        <line x1="330" y1="165" x2="330" y2="180"/>
+        <line x1="430" y1="165" x2="430" y2="180"/>
+        <line x1="630" y1="145" x2="630" y2="165"/>
+        <line x1="580" y1="165" x2="680" y2="165"/>
+        <line x1="580" y1="165" x2="580" y2="180"/>
+        <line x1="680" y1="165" x2="680" y2="180"/>
+      </g>
+
+      <g font-size="12" fill="#1e293b">
+        <rect x="12"  y="180" width="56" height="30" rx="4" fill="#dbeafe"/><text x="40"  y="200">Gaussian</text>
+        <rect x="72"  y="180" width="56" height="30" rx="4" fill="#dbeafe"/><text x="100" y="200">Impulse</text>
+        <rect x="132" y="180" width="56" height="30" rx="4" fill="#dbeafe"/><text x="160" y="200">Sensor</text>
+        <rect x="192" y="180" width="56" height="30" rx="4" fill="#dbeafe"/><text x="220" y="200">Audio</text>
+        <rect x="295" y="180" width="70" height="30" rx="4" fill="#dbeafe"/><text x="330" y="200">Motion</text>
+        <rect x="395" y="180" width="70" height="30" rx="4" fill="#dbeafe"/><text x="430" y="200">Defocus</text>
+        <rect x="545" y="180" width="70" height="30" rx="4" fill="#dbeafe"/><text x="580" y="200">Blocking</text>
+        <rect x="645" y="180" width="70" height="30" rx="4" fill="#dbeafe"/><text x="680" y="200">Ringing</text>
+      </g>
+
+      <g font-size="12" fill="#64748b">
+        <text x="130" y="235">Mostly at acquisition / transmission</text>
+        <text x="380" y="235">At acquisition</text>
+        <text x="630" y="235">At processing / storage</text>
+        <text x="130" y="252">random — the n in g = H(f) + n</text>
+        <text x="380" y="252">deterministic — the H</text>
+        <text x="630" y="252">created by lossy coding</text>
+      </g>
+    </g>
+  </svg>
+  <figcaption>Figure 1. Taxonomy of multimedia degradation (original diagram by [呂飛霏]; categories based on Gonzalez &amp; Woods, 2018, and Ponomarenko et al., 2015).</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>3. Comparison of Noise and Degradation Types</h2>
+<p><em>Sources for the table: see Section 6 (resources 1–4 and 6).</em></p>
+<div class="table-wrap">
+<table>
+  <tr><th>Type</th><th>Media</th><th>Main cause</th><th>Depends on signal?</th><th>Typical appearance</th><th>Typical remedy</th></tr>
+  <tr><td>Gaussian noise</td><td>Image, video, audio</td><td>Electronic / thermal noise</td><td>No (additive)</td><td>Fine grain, hiss</td><td>Gaussian filter, non-local means</td></tr>
+  <tr><td>Impulse noise</td><td>Image, video</td><td>Bit errors, dead pixels</td><td>No; affects few samples</td><td>Isolated black/white dots</td><td>Median filter</td></tr>
+  <tr><td>Sensor (shot + read) noise</td><td>Image, video</td><td>Photon counting, readout</td><td><strong>Yes</strong> — variance grows with intensity</td><td>Grain, most visible in dark areas</td><td>Burst merging, AI denoisers</td></tr>
+  <tr><td>Background audio noise</td><td>Audio</td><td>Environment</td><td>No, but changes over time</td><td>Traffic, fan, hum</td><td>Spectral subtraction, Wiener filter</td></tr>
+  <tr><td>Blur</td><td>Image, video</td><td>Motion, defocus</td><td>Deterministic, not random</td><td>Soft edges</td><td>Deblurring</td></tr>
+  <tr><td>Compression artifacts</td><td>Image, video, audio</td><td>Lossy coding</td><td>Depends on content</td><td>Blocks, ringing</td><td>Deblocking, CNN-based reduction</td></tr>
+</table>
+</div>
+</section>
+
+<section>
+<h2>4. Real-World Applications</h2>
+<div class="info-box">
+<ol>
+  <li><strong>Low-light smartphone photography</strong>: Phone cameras have tiny apertures and collect few photons,
+    so their images are dominated by sensor noise. Google's HDR+ pipeline captures a burst of constant-exposure
+    raw frames, aligns them, and merges them. Because noise is random from frame to frame while the scene is not,
+    merging reduces noise (Hasinoff et al., 2016). Source: resource 7 below.</li>
+  <li><strong>Removing JPEG compression artifacts</strong>: Heavily compressed web images show blocking and ringing.
+    AR-CNN, a convolutional network, was trained specifically to reduce these JPEG artifacts (Dong et al., 2015).
+    This shows that compression artifacts are a restoration target of their own, not just "noise".
+    Source: resource 8 below.</li>
+</ol>
+</div>
+</section>
+
+<section>
+<h2>5. Connections to Other Pages</h2>
+<div class="info-box">
+<p>
+  <a href="page2.html">Traditional Image Denoising</a>:
+  Impulse noise is the reason the median filter exists: it ignores extreme values instead of averaging them.
+  That page compares it with mean, Gaussian, and bilateral filters for the noise types defined here.
+</p>
+<p>
+  <a href="page4.html">Audio Noise Reduction</a>:
+  Audio noise overlaps speech in frequency, so audio methods work in the time–frequency domain
+  instead of on pixels.
+</p>
+<p>
+  <a href="1140328video-denoising.html">Video Denoising and Restoration</a>:
+  Sensor noise is random from frame to frame, which is exactly why combining aligned frames reduces it —
+  the same idea behind the smartphone burst application above.
+</p>
+<p>
+  <a href="page6.html">Restoration Quality and Applications</a>:
+  Measuring how much degradation was removed needs metrics such as PSNR and SSIM.
+</p></div>
+</section>
+
+<section>
+<h2>6. Annotated Resources</h2>
+<div class="info-box">
+<ol>
+  <li>
+    <strong>Gonzalez, R. C., Woods, R. E. — "Digital Image Processing" (4th ed.).</strong>
+    Textbook, Pearson, 2018. ISBN 978-0-13-335672-4.<br>
+    Concept: the degradation model g = H(f) + n and noise probability models (Chapter 5).
+    Why open: the standard course reference; Chapter 5 shows the shape of each noise distribution side by side.
+  </li>
+  <li>
+    <strong>Foi, A., Trimeche, M., Katkovnik, V., Egiazarian, K. — "Practical Poissonian-Gaussian Noise Modeling and Fitting for Single-Image Raw-Data."</strong>
+    Journal paper, IEEE Transactions on Image Processing 17(10), 2008.
+    DOI: <a href="https://doi.org/10.1109/TIP.2008.2001399">10.1109/TIP.2008.2001399</a><br>
+    Concept: real sensor noise is signal-dependent (Poisson part + Gaussian part).
+    Why open: explains why "just Gaussian noise" is not realistic for camera images.
+  </li>
+  <li>
+    <strong>International Telecommunication Union — ITU-T Recommendation T.81 (JPEG).</strong>
+    Technical standard, 1992.
+    <a href="https://www.itu.int/rec/T-REC-T.81">itu.int/rec/T-REC-T.81</a><br>
+    Concept: 8&times;8 block DCT and quantization, the origin of blocking artifacts.
+    Why open: the primary source for how JPEG actually discards information.
+  </li>
+  <li>
+    <strong>Ponomarenko, N., et al. — "Image database TID2013: Peculiarities, results and perspectives."</strong>
+    Journal paper, Signal Processing: Image Communication 30, 2015.
+    DOI: <a href="https://doi.org/10.1016/j.image.2014.10.009">10.1016/j.image.2014.10.009</a> ·
+    Dataset: <a href="https://ponomarenko.info/tid2013.htm">ponomarenko.info/tid2013.htm</a><br>
+    Concept: a catalogue of 24 distortion types (noise, blur, compression, transmission errors) at 5 levels each.
+    Why open: lets you see many degradation types on the same images and how humans rated them.
+  </li>
+  <li>
+    <strong>Cambridge in Colour — "Digital Camera Image Noise" (Parts 1 &amp; 2).</strong>
+    Online tutorial.
+    <a href="https://www.cambridgeincolour.com/tutorials/image-noise.htm">cambridgeincolour.com</a><br>
+    Concept: how ISO, exposure, and brightness affect visible noise in real photos.
+    Why open: beginner-friendly photo examples; shows that dark areas are noisier.
+  </li>
+  <li>
+    <strong>scikit-image project — "skimage.util.random_noise" documentation.</strong>
+    Software documentation.
+    <a href="https://scikit-image.org/docs/stable/api/skimage.util.html#skimage.util.random_noise">scikit-image.org</a><br>
+    Concept: how Gaussian, Poisson, salt-and-pepper, and speckle noise are simulated.
+    Why open: the parameter list makes each noise model concrete.
+  </li>
+  <li>
+    <strong>Hasinoff, S. W., et al. (Google) — "Burst photography for high dynamic range and low-light imaging on mobile cameras."</strong>
+    Research paper, SIGGRAPH Asia 2016.
+    <a href="https://research.google/pubs/burst-photography-for-high-dynamic-range-and-low-light-imaging-on-mobile-cameras/">Google Research page</a><br>
+    Concept: sensor noise in small cameras and noise reduction by merging frames (application).
+    Why open: a real product pipeline built around the noise model on this page.
+  </li>
+  <li>
+    <strong>Dong, C., Deng, Y., Loy, C. C., Tang, X. — "Compression Artifacts Reduction by a Deep Convolutional Network."</strong>
+    Research paper, ICCV 2015.
+    <a href="https://arxiv.org/abs/1504.06993">arXiv:1504.06993</a><br>
+    Concept: JPEG blocking/ringing as a restoration problem (application).
+    Why open: shows example images of compression artifacts before and after removal.
+  </li>
+</ol>
+</div>
+</section>
+
+<section>
+<h2>7. Learning Reflection and Verification</h2>
+<div class="box">
+  <p><strong>Key learning points:</strong> Random noise (Gaussian, impulse, sensor), deterministic degradation (blur),
+  and compression artifacts are different problems; the model g = H(f) + n separates them; knowing the
+  cause decides the remedy.</p>
+  <p><strong>A limitation / misconception:</strong> "Camera noise is the same everywhere in an image."
+  In fact shot noise is signal-dependent, and dark regions look noisier because the signal is weaker relative
+  to the noise. This page also does not cover specialised noise such as speckle in ultrasound or radar images.</p>
+  <p><strong>A verified claim:</strong> "The variance of raw sensor noise increases with pixel intensity." Checked in
+  Foi et al. (2008, resource 2), which models raw data as a Poissonian part plus a Gaussian part and gives the
+  noise standard deviation as a function of the expected pixel value.</p>
+  <p><strong>Learning reflection (100–150 words):</strong>
+  Before this project I used "noise" to mean any problem in an image. I learned to
+  separate random noise from blur and from compression artifacts, and the model g = H(f) + n helped me see why each
+  needs a different fix. The most surprising point was that real camera noise depends on brightness, so a simple
+  Gaussian model is not enough for photos taken in low light. Building the comparison table forced me to check
+  the cause and remedy of every type instead of just listing names. Because my page defines the problems that the
+  other five pages solve, I also learned how important it is for the group to agree on terminology. Finally,
+  opening each DOI myself taught me to confirm a source before citing it.</p>
+</div>
+</section>
+
+<section>
+<h2>AI and Source Use</h2>
+<div class="info-box">
+<p>
+  I used Claude (an AI assistant) to explain unfamiliar concepts, produce an initial draft of the text, comparison
+  table, diagram, and resource list, and convert it into the group's HTML template. I then rewrote parts of the
+  text in my own words, opened every link and DOI, and checked each technical claim against the original sources.
+  AI output was not used as a source in itself.
+</p>
+</div>
+</section>
+
+</main>
+
+<footer>
+  © [呂飛霏] ([1140359]) — Group [2]. Diagram original unless credited.<br>
+  Introduction to Multimedia Communications — Final Group Project | Group 02
+</footer>
+
+</body>
+</html>
