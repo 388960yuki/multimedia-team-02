@@ -189,7 +189,7 @@
       <text x="40"  y="245">Green: temporal matches after motion alignment</text>
     </g>
   </svg>
-  <figcaption>Figure 1. Spatial vs. temporal information (original diagram by [你的姓名]).</figcaption>
+  <figcaption>Figure 1. Spatial vs. temporal information (original diagram by [陳韋廷]).</figcaption>
 </figure>
 
 <h3>2.3 Motion alignment</h3>
@@ -305,4 +305,61 @@
     Why open: a real-world restoration case study.
   </li>
   <li>
-    <strong>Chen, C., Chen, Q., Do, M. N., Koltun, V. — "Seeing Motion in the
+    <strong>Chen, C., Chen, Q., Do, M. N., Koltun, V. — "Seeing Motion in the Dark."</strong>
+    Research paper, ICCV 2019. URL: [VERIFY: 自行搜尋官方/CVF 連結後貼上]<br>
+    Concept: low-light video enhancement (application).
+    Why open: shows how heavy noise in dark video is handled in practice.
+  </li>
+  <li>
+    <strong>Horn, B. K. P., Schunck, B. G. — "Determining Optical Flow."</strong>
+    Journal paper, Artificial Intelligence 17, 1981.
+    DOI: <a href="https://doi.org/10.1016/0004-3702(81)90024-2">10.1016/0004-3702(81)90024-2</a> [VERIFY]<br>
+    Concept: the classical formulation of optical flow, used for motion alignment.
+    Why open: the foundational reference for the motion-estimation idea in Section 2.3.
+  </li>
+</ol>
+</div>
+</section>
+
+<section>
+<h2>7. Learning Reflection and Verification</h2>
+<div class="box">
+  <p><strong>Key learning points:</strong> Video has redundancy across time that single-image methods
+  ignore; motion must be handled before temporal information can be used safely; per-frame quality does not
+  guarantee a smooth video.</p>
+  <p><strong>A limitation / misconception:</strong> "Averaging several frames always removes noise."
+  This is only true for static content. With motion, averaging causes ghosting and blur, so frames must be aligned first,
+  and alignment itself can fail.</p>
+  <p><strong>A verified claim:</strong> FastDVDnet performs video denoising without explicit motion estimation
+  (per its title and abstract, resource 1). [檢查]</p>
+  <p><strong>Learning reflection (100–150 words):</strong>
+  [DRAFT — ] Before this project I thought video denoising was just image denoising
+  applied many times. I learned that the time dimension is both an opportunity and a difficulty. Neighboring
+  frames give extra evidence about what a pixel should look like, but only if the motion between frames
+  is handled correctly. Otherwise the result has ghosting or flicker. Comparing classical methods like VBM3D with
+  deep models such as EDVR and FastDVDnet showed me the trade-off between quality, speed, and complexity.
+  The hardest part was understanding why a frame that looks clean alone can still cause flicker in playback.
+  Checking each source myself also taught me not to trust a summary before reading the original paper.</p>
+</div>
+</section>
+
+<section>
+<h2>AI and Source Use</h2>
+<div class="info-box">
+<p>
+  I used Claude (an AI assistant) to produce an initial HTML template and a first draft of the text, comparison table,
+  and resource list. I then checked the technical claims and each citation against the original sources
+  [DRAFT — 完成查證後再保留這句，並改成你真正做過的事，例如你改寫了哪些部分、查了哪些來源]. AI output was not used as a source in itself.
+</p>
+</div>
+</section>
+
+</main>
+
+<footer>
+  © [陳韋廷] ([1140328]) — Group [2]. Diagram original unless credited.<br>
+  Introduction to Multimedia Communications — Final Group Project | Group 02
+</footer>
+
+</body>
+</html>
