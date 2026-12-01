@@ -2,45 +2,142 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Video Denoising and Restoration</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Denoising and Restoration | Group 02</title>
 <style>
-  body { font-family: system-ui, "Noto Sans TC", sans-serif; max-width: 860px; margin: 0 auto; padding: 24px; line-height: 1.7; color: #222; }
-  nav a { margin-right: 14px; }
-  h1 { margin-bottom: 4px; }
-  .meta { color: #555; font-size: 0.95em; }
-  table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 0.93em; }
-  th, td { border: 1px solid #ccc; padding: 8px; text-align: left; vertical-align: top; }
-  th { background: #f2f2f2; }
-  .box { background: #f7f9fc; border-left: 4px solid #4a78c2; padding: 10px 16px; margin: 16px 0; }
-  figure { margin: 20px 0; text-align: center; }
-  figcaption { font-size: 0.9em; color: #555; }
+  :root {
+    --primary: #1e3a8a;
+    --secondary: #2563eb;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  nav {
+    background: var(--primary);
+    padding: 1rem 5%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  nav .brand { color: #fff; font-weight: 700; font-size: 1.1rem; text-decoration: none; }
+  nav .links { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+  nav .links a { color: #e2e8f0; text-decoration: none; font-size: 0.9rem; padding: 0.3rem 0.6rem; border-radius: 4px; }
+  nav .links a:hover, nav .links a.active { background: var(--secondary); color: #fff; }
+
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    color: #fff;
+    padding: 4rem 5%;
+    text-align: center;
+  }
+  header h1 { font-size: 2.2rem; margin-bottom: 0.8rem; }
+  header p { font-size: 1.05rem; opacity: 0.9; max-width: 700px; margin: 0 auto; }
+
+  main { max-width: 1100px; margin: 2.5rem auto; padding: 0 5%; }
+  section { margin-bottom: 3rem; }
+  h2 { font-size: 1.5rem; color: var(--primary); margin-bottom: 1rem; border-left: 4px solid var(--secondary); padding-left: 0.8rem; }
+  h3 { font-size: 1.15rem; color: var(--text); margin: 1.2rem 0 0.5rem; }
+  p { margin-bottom: 0.8rem; }
+  a { color: var(--secondary); }
+  a:hover { color: var(--primary); }
+
+  .info-box {
+    background: var(--card-bg);
+    padding: 1.8rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+  }
+  .info-box ol, .info-box ul { margin-left: 1.5rem; margin-top: 0.8rem; }
+  .info-box li { margin-bottom: 0.8rem; }
+  .info-box > :last-child { margin-bottom: 0; }
+
+  .meta { color: var(--muted); font-size: 0.95rem; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin: 1rem 0;
+  }
+  th, td { padding: 0.9rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); font-size: 0.93rem; }
+  th { background: #f1f5f9; color: var(--primary); font-weight: 600; }
+  .table-wrap { overflow-x: auto; }
+
+  figure { margin: 1.5rem 0; text-align: center; background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.2rem; }
+  figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.5rem; }
   svg { max-width: 100%; height: auto; }
-  li { margin-bottom: 10px; }
+
+  .box { background: var(--card-bg); border: 1px solid var(--border); border-left: 4px solid var(--secondary); border-radius: 8px; padding: 1.2rem 1.5rem; }
+
+  hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0 1rem; }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    background: #e2e8f0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 3rem;
+  }
 </style>
 </head>
 <body>
 
 <nav>
-  <a href="index.html">Home</a>
-  <a href="resources.html">Resource Library</a>
-  <a href="contributions.html">Team Contributions</a>
+  <a href="index.html" class="brand">Multimedia Team 02</a>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="page1.html">1. Noise</a>
+    <a href="page2.html">2. Traditional</a>
+    <a href="page3.html">3. AI Restoration</a>
+    <a href="page4.html">4. Audio</a>
+    <a href="1140328video-denoising.html" class="active">5. Video</a>
+    <a href="page6.html">6. Evaluation</a>
+    <a href="resources.html">Resource Library</a>
+  </div>
 </nav>
 
-<h1>Video Denoising and Restoration</h1>
-<p class="meta">
-  Topic 2: Multimedia Denoising and Restoration · Section 5<br>
-  Author: [陳韋廷] ([1140328]) · Section owner: Video Denoising and Restoration · Group [組別]
-</p>
+<header>
+  <h1>Video Denoising and Restoration</h1>
+  <p>Topic 2: Multimedia Denoising and Restoration · Section 5</p>
+  <p style="margin-top:0.6rem; font-size:0.95rem;">
+    Author: [陳韋廷] ([1140328]) · Section owner: Video Denoising and Restoration · Group [2]
+  </p>
+</header>
 
+<main>
+
+<section>
 <h2>1. Overview</h2>
+<div class="info-box">
 <p>
   A video is a sequence of frames showing the same scene over time. If we denoise each frame as an
   independent image, we throw away a useful source of information: the neighboring frames. Video
   restoration methods use this temporal information to recover detail, but they must also keep
   the result consistent from frame to frame so that the output does not flicker or jump.
 </p>
+</div>
+</section>
 
+<section>
 <h2>2. Core Ideas</h2>
 
 <h3>2.1 Temporal correlation</h3>
@@ -114,9 +211,12 @@
   unless the scene truly changes. It can be encouraged by using multiple input frames or enforced
   as a post-process, as in Lai et al. (2018).
 </p>
+</section>
 
+<section>
 <h2>3. Comparison of Approaches</h2>
 <p><em>Sources for the table: see Section 6 (resources 1–4 and 6).</em></p>
+<div class="table-wrap">
 <table>
   <tr><th>Approach</th><th>Uses temporal info?</th><th>How motion is handled</th><th>Strength</th><th>Limitation</th></tr>
   <tr><td>Frame-by-frame image denoising</td><td>No</td><td>Not handled</td><td>Simple; reuses image methods</td><td>May flicker between frames; ignores extra information</td></tr>
@@ -125,17 +225,25 @@
   <tr><td>Deep learning with explicit alignment (EDVR)</td><td>Yes</td><td>Deformable convolution aligns features of neighbor frames</td><td>Handles large motion; high quality</td><td>Larger and slower model; needs training data</td></tr>
   <tr><td>Deep learning without explicit flow (FastDVDnet)</td><td>Yes</td><td>Implicit: network learns from a short window of stacked frames</td><td>Fast, designed for near real-time use</td><td>Short temporal window; very large motion is harder</td></tr>
 </table>
+</div>
+</section>
 
+<section>
 <h2>4. Real-World Applications</h2>
+<div class="info-box">
 <ol>
   <li><strong>Old film restoration</strong>: Archival films contain noise, scratches, and flicker. Wan et al. (2022)
     propose a learning-based approach for restoring degraded old films using temporal information.
-    Source: resource 6 below. [VERIFY: 確認論文內容與你的描述相符]</li>
+    Source: resource 6 below. [檢查]</li>
   <li><strong>Low-light video</strong>: Dark scenes have very strong noise, and temporal methods can help recover usable video.
     Chen et al. (2019), "Seeing Motion in the Dark," is an example. Source: resource 7 below. [VERIFY]</li>
 </ol>
+</div>
+</section>
 
+<section>
 <h2>5. Connections to Other Pages</h2>
+<div class="info-box">
 <p>
   <a href="traditional-image-denoising.html">Traditional Image Denoising</a>:
   Video methods like VBM3D extend the idea of patch matching and collaborative filtering
@@ -147,8 +255,12 @@
   mechanisms (alignment, fusion) to deal with motion.
 </p>
 <p class="meta">（連結檔名請改成組員實際的檔名。）</p>
+</div>
+</section>
 
+<section>
 <h2>6. Annotated Resources</h2>
+<div class="info-box">
 <ol>
   <li>
     <strong>Tassano, M., Delon, J., Veit, T. — "FastDVDnet: Towards Real-Time Deep Video Denoising Without Flow Estimation."</strong>
@@ -193,49 +305,4 @@
     Why open: a real-world restoration case study.
   </li>
   <li>
-    <strong>Chen, C., Chen, Q., Do, M. N., Koltun, V. — "Seeing Motion in the Dark."</strong>
-    Research paper, ICCV 2019. URL: [VERIFY: 自行搜尋官方/CVF 連結後貼上]<br>
-    Concept: low-light video enhancement (application).
-    Why open: shows how heavy noise in dark video is handled in practice.
-  </li>
-  <li>
-    <strong>Horn, B. K. P., Schunck, B. G. — "Determining Optical Flow."</strong>
-    Journal paper, Artificial Intelligence 17, 1981.
-    DOI: <a href="https://doi.org/10.1016/0004-3702(81)90024-2">10.1016/0004-3702(81)90024-2</a> [VERIFY]<br>
-    Concept: the classical formulation of optical flow, used for motion alignment.
-    Why open: the foundational reference for the motion-estimation idea in Section 2.3.
-  </li>
-</ol>
-
-<h2>7. Learning Reflection and Verification</h2>
-<div class="box">
-  <p><strong>Key learning points:</strong> Video has redundancy across time that single-image methods
-  ignore; motion must be handled before temporal information can be used safely; per-frame quality does not
-  guarantee a smooth video.</p>
-  <p><strong>A limitation / misconception:</strong> "Averaging several frames always removes noise."
-  This is only true for static content. With motion, averaging causes ghosting and blur, so frames must be aligned first,
-  and alignment itself can fail.</p>
-  <p><strong>A verified claim:</strong> FastDVDnet performs video denoising without explicit motion estimation
-  (per its title and abstract, resource 1). [VERIFY: 自己打開論文確認]</p>
-  <p><strong>Learning reflection (100–150 words):</strong>
-  [DRAFT — 請用自己的話改寫] Before this project I thought video denoising was just image denoising
-  applied many times. I learned that the time dimension is both an opportunity and a difficulty. Neighboring
-  frames give extra evidence about what a pixel should look like, but only if the motion between frames
-  is handled correctly. Otherwise the result has ghosting or flicker. Comparing classical methods like VBM3D with
-  deep models such as EDVR and FastDVDnet showed me the trade-off between quality, speed, and complexity.
-  The hardest part was understanding why a frame that looks clean alone can still cause flicker in playback.
-  Checking each source myself also taught me not to trust a summary before reading the original paper.</p>
-</div>
-
-<h2>AI and Source Use</h2>
-<p>
-  I used Claude (an AI assistant) to produce an initial HTML template and a first draft of the text, comparison table,
-  and resource list. I then checked the technical claims and each citation against the original sources
-  [DRAFT — 完成查證後再保留這句，並改成你真正做過的事，例如你改寫了哪些部分、查了哪些來源]. AI output was not used as a source in itself.
-</p>
-
-<hr>
-<p class="meta">© [陳韋廷] ([1140328]) — Group [2]. Diagram original unless credited.</p>
-
-</body>
-</html>
+    <strong>Chen, C., Chen, Q., Do, M. N., Koltun, V. — "Seeing Motion in the
