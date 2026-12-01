@@ -216,11 +216,10 @@
         </tbody>
       </table>
 
-      <!-- 內建 SVG 技術分類圖表（無需外部圖檔） -->
+           <!-- 內建 SVG 技術分類圖表（完整版） -->
       <div class="diagram-wrap">
-        <svg viewBox="0 0 820 300" xmlns="http://w3.org" role="img" aria-label="Taxonomy of traditional spatial denoising filters">
-          <!-- 背景 -->
-          <rect width="820" height="300" rx="8" fill="#f8fafc"/>
+        <svg viewBox="0 0 820 310" xmlns="http://w3.org" role="img" aria-label="Taxonomy of traditional spatial denoising filters">
+          <rect width="820" height="310" rx="8" fill="#f8fafc"/>
           
           <!-- 連接線 -->
           <path d="M410 66 L410 92 M215 92 L605 92 M215 92 L215 115 M605 92 L605 115" stroke="#94a3b8" stroke-width="2" fill="none"/>
@@ -238,3 +237,147 @@
 
           <rect x="445" y="115" width="320" height="45" rx="7" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.5"/>
           <text x="605" y="135" fill="#1e3a8a" font-family="sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle">Non-Linear &amp; Adaptive Filters</text>
+          <text x="605" y="151" fill="#3b82f6" font-family="sans-serif" font-size="11" text-anchor="middle">Data-dependent weights · Preserves edges</text>
+
+          <!-- 第三層：5個具體濾波器方塊 -->
+          <rect x="70" y="202" width="130" height="38" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="135" y="226" fill="#1e293b" font-family="sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle">Mean Filter</text>
+
+          <rect x="230" y="202" width="130" height="38" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="295" y="226" fill="#1e293b" font-family="sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle">Gaussian Filter</text>
+
+          <rect x="390" y="202" width="130" height="38" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="455" y="226" fill="#1e293b" font-family="sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle">Median Filter</text>
+
+          <rect x="540" y="202" width="130" height="38" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="605" y="226" fill="#1e293b" font-family="sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle">Bilateral Filter</text>
+
+          <rect x="685" y="202" width="120" height="38" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="745" y="226" fill="#1e293b" font-family="sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle">NLM Filter</text>
+
+          <!-- 底部說明文字 -->
+          <text x="215" y="266" fill="#64748b" font-family="sans-serif" font-size="11" text-anchor="middle">Best for: Additive Gaussian noise</text>
+          <text x="215" y="282" fill="#64748b" font-family="sans-serif" font-size="11" text-anchor="middle">Low computational complexity</text>
+
+          <text x="455" y="266" fill="#64748b" font-family="sans-serif" font-size="11" text-anchor="middle">Best for: Impulse</text>
+          <text x="455" y="282" fill="#64748b" font-family="sans-serif" font-size="11" text-anchor="middle">(salt-and-pepper) noise</text>
+
+          <text x="675" y="266" fill="#64748b" font-family="sans-serif" font-size="11" text-anchor="middle">Best for: Edge &amp; texture retention</text>
+          <text x="675" y="282" fill="#64748b" font-family="sans-serif" font-size="11" text-anchor="middle">Moderate to high computation</text>
+        </svg>
+        <div class="caption">
+          Figure 1. Taxonomy of traditional spatial image denoising filters diagram by [王鳳儀]; categories based on Gonzalez &amp; Woods, 2018, and Buades et al., 2005.
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Comparison of Traditional Denoising Filters -->
+    <section>
+      <h2>3. Comparison of Traditional Denoising Filters</h2>
+      <p style="font-size: 0.85rem; color: var(--muted);">Sources for the table: see Section 6 (resources 1–5).</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Filter</th>
+            <th>Type</th>
+            <th>Weighting basis</th>
+            <th>Best suited noise</th>
+            <th>Edge retention</th>
+            <th>Speed</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Mean</strong></td>
+            <td>Linear</td>
+            <td>Equal local weights</td>
+            <td>Mild Gaussian noise</td>
+            <td>Low (blurs edges)</td>
+            <td>Very fast</td>
+          </tr>
+          <tr>
+            <td><strong>Gaussian</strong></td>
+            <td>Linear</td>
+            <td>Spatial distance</td>
+            <td>Additive Gaussian noise</td>
+            <td>Low–Moderate</td>
+            <td>Fast</td>
+          </tr>
+          <tr>
+            <td><strong>Median</strong></td>
+            <td>Non-linear</td>
+            <td>Rank-order median</td>
+            <td>Impulse (salt-and-pepper)</td>
+            <td>High on step edges</td>
+            <td>Fast</td>
+          </tr>
+          <tr>
+            <td><strong>Bilateral</strong></td>
+            <td>Non-linear</td>
+            <td>Spatial + intensity diff.</td>
+            <td>Gaussian on edged images</td>
+            <td>High (sharp edges)</td>
+            <td>Moderate</td>
+          </tr>
+          <tr>
+            <td><strong>Non-Local Means</strong></td>
+            <td>Non-linear</td>
+            <td>Global patch similarity</td>
+            <td>Gaussian with textures</td>
+            <td>Very high (textures)</td>
+            <td>Slow</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 4. Real-World Applications -->
+    <section>
+      <h2>4. Real-World Applications</h2>
+      <ol>
+        <li>
+          <strong>Smartphone Camera ISP Denoising Pipelines:</strong> Mobile image signal processors apply fast edge-aware bilateral filtering in hardware to suppress luminance and chroma noise in low-light photographs without smearing object contours before JPEG encoding (Source: resource 4 below).
+        </li>
+        <li>
+          <strong>Medical Ultrasound and X-Ray Preprocessing:</strong> Clinical imaging systems use median and adaptive bilateral filters to suppress speckle and quantum noise while keeping tissue and bone boundaries sharp enough for accurate diagnosis (Source: resources 1 and 5 below).
+        </li>
+      </ol>
+    </section>
+
+    <!-- 5. Connections to Other Pages -->
+    <section>
+      <h2>5. Connections to Other Pages</h2>
+      <ul>
+        <li>
+          <a href="page1.html">Multimedia Noise and Degradation</a>: Identifies whether an image suffers from Gaussian, sensor, or impulse noise, which directly determines which spatial filter from this page is effective.
+        </li>
+        <li>
+          <a href="page3.html">AI-Based Image Restoration</a>: Shows how convolutional neural networks replace hand-crafted spatial kernels with learned priors when noise is severe or spatially complex.
+        </li>
+        <li>
+          <a href="page5.html">Video Denoising and Restoration</a>: Extends 2D spatial filtering into 3D spatio-temporal filtering across motion-aligned video frames.
+        </li>
+        <li>
+          <a href="page6.html">Restoration Quality and Applications</a>: Evaluates the smoothing-versus-detail trade-off using objective metrics such as PSNR and SSIM alongside human perceptual quality.
+        </li>
+      </ul>
+    </section>
+
+    <!-- 6. Annotated Resources -->
+    <section>
+      <h2>6. Annotated Resources</h2>
+      <ol class="res-list">
+        <li>
+          <strong>Gonzalez, R. C., Woods, R. E. — <em>Digital Image Processing</em> (4th ed.).</strong> Textbook, Pearson, 2018. ISBN 978-0-13-335672-4.
+          <span class="res-detail"><strong>Concept:</strong> Spatial domain filtering, convolution kernels, Gaussian smoothing, and order-statistic (median) filters (Chapter 3).</span>
+          <span class="res-detail"><strong>Why open:</strong> Authoritative textbook reference explaining the mathematical formulation of spatial filters and why linear smoothing blurs edges.</span>
+        </li>
+        <li>
+          <strong>Tomasi, C., Manduchi, R. — "Bilateral Filtering for Gray and Color Images."</strong> Conference paper, IEEE ICCV, 1998. DOI: <a href="https://doi.org" target="_blank" rel="noopener">10.1109/ICCV.1998.710815</a>
+          <span class="res-detail"><strong>Concept:</strong> Edge-preserving smoothing by combining domain (spatial) and range (intensity) Gaussian kernels.</span>
+          <span class="res-detail"><strong>Why open:</strong> Primary source introducing the bilateral filter, with clear visual comparisons against standard Gaussian blurring.</span>
+        </li>
+        <li>
+          <strong>Buades, A., Coll, B., Morel, J.-M. — "A Non-Local Algorithm for Image Denoising."</strong> Conference paper, IEEE CVPR, 2005. DOI: <a href="https://doi.org" target="_blank" rel="noopener">10.1109/CVPR.2005.38</a>
+          <span class="res-detail"><strong>Concept:</strong> Patch-based Non-Local Means (NLM) denoising exploiting self-similarity across the entire image.</span>
+
