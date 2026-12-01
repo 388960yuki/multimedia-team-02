@@ -9,44 +9,58 @@
   nav a { margin-right: 14px; }
   h1 { margin-bottom: 4px; }
   .meta { color: #555; font-size: 0.95em; }
-  table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 0.95em; }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 0.93em; }
   th, td { border: 1px solid #ccc; padding: 8px; text-align: left; vertical-align: top; }
   th { background: #f2f2f2; }
   .box { background: #f7f9fc; border-left: 4px solid #4a78c2; padding: 10px 16px; margin: 16px 0; }
   figure { margin: 20px 0; text-align: center; }
   figcaption { font-size: 0.9em; color: #555; }
   svg { max-width: 100%; height: auto; }
+  li { margin-bottom: 10px; }
 </style>
 </head>
 <body>
 
 <nav>
   <a href="index.html">Home</a>
-  <a href="#">Resource Library</a>
-  <a href="#">Team Contributions</a>
+  <a href="resources.html">Resource Library</a>
+  <a href="contributions.html">Team Contributions</a>
 </nav>
 
 <h1>Video Denoising and Restoration</h1>
 <p class="meta">
   Topic 2: Multimedia Denoising and Restoration · Section 5<br>
-  Author: [你的姓名] ([學號]) · Section owner: Video Denoising and Restoration
+  Author: [你的姓名] ([學號]) · Section owner: Video Denoising and Restoration · Group [組別]
 </p>
 
 <h2>1. Overview</h2>
 <p>
-  [TODO: 用自己的話寫 2–3 句。提示：影片是連續的畫面序列；只一張一張單獨處理會忽略什麼資訊？]
+  A video is a sequence of frames showing the same scene over time. If we denoise each frame as an
+  independent image, we throw away a useful source of information: the neighboring frames. Video
+  restoration methods use this temporal information to recover detail, but they must also keep
+  the result consistent from frame to frame so that the output does not flicker or jump.
 </p>
 
 <h2>2. Core Ideas</h2>
 
 <h3>2.1 Temporal correlation</h3>
-<p>[TODO: 為什麼相鄰幀的內容相似？噪聲和內容在時間上的行為有何不同？]</p>
+<p>
+  In a static region, the true content stays almost the same between frames, while sensor noise is
+  random and different in every frame. Combining several frames therefore keeps the signal and
+  averages out the noise. For N frames with independent noise, the noise standard deviation drops
+  by roughly &radic;N. This is the main advantage that video has over a single image.
+</p>
 
 <h3>2.2 Spatial vs. temporal processing</h3>
-<p>[TODO: 解釋只用空間鄰域、只用時間鄰域、以及時空聯合三者的差異。]</p>
+<p>
+  <strong>Spatial</strong> processing uses neighboring pixels inside one frame. It works anywhere, but
+  strong smoothing blurs edges and texture. <strong>Temporal</strong> processing uses the same location
+  in other frames. It preserves detail in static areas but fails when things move.
+  <strong>Spatial-temporal</strong> processing uses both, so it can fall back on spatial
+  information where temporal information is unreliable.
+</p>
 
 <figure>
-  <!-- 學生自製示意圖：可自行修改文字與顏色，或改用自己畫的圖 -->
   <svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg" role="img"
        aria-label="Spatial neighbors within a frame and temporal neighbors across frames">
     <g stroke="#333" fill="#fff" stroke-width="2">
@@ -59,16 +73,13 @@
       <text x="350" y="48">Frame t</text>
       <text x="585" y="48">Frame t+1</text>
     </g>
-    <!-- 目標像素 -->
     <rect x="335" y="105" width="20" height="20" fill="#d9534f"/>
-    <!-- 空間鄰居 -->
     <g fill="#f0ad4e">
       <rect x="310" y="105" width="20" height="20"/>
       <rect x="360" y="105" width="20" height="20"/>
       <rect x="335" y="80"  width="20" height="20"/>
       <rect x="335" y="130" width="20" height="20"/>
     </g>
-    <!-- 時間對應位置（運動對齊後） -->
     <rect x="95"  y="115" width="20" height="20" fill="#5cb85c"/>
     <rect x="570" y="95"  width="20" height="20" fill="#5cb85c"/>
     <g stroke="#5cb85c" stroke-width="2" stroke-dasharray="5,4" fill="none">
@@ -85,84 +96,143 @@
 </figure>
 
 <h3>2.3 Motion alignment</h3>
-<p>[TODO: 為什麼物體移動時不能直接把相鄰幀同位置的像素平均？光流（optical flow）或區塊匹配如何解決？對齊錯誤會造成什麼問題？]</p>
+<p>
+  When an object or the camera moves, the same pixel position no longer shows the same content, so
+  averaging neighboring frames directly causes ghosting. Motion alignment first estimates how
+  content moves and then collects matching content from other frames. Classical tools include
+  optical flow (a dense motion field per pixel) and block matching (searching for similar patches).
+  Deep models such as EDVR align features with deformable convolution, while FastDVDnet
+  learns to handle motion implicitly. Alignment errors, especially at occlusions and fast
+  motion, are a major source of artifacts.
+</p>
 
 <h3>2.4 Flicker and temporal consistency</h3>
-<p>[TODO: 為什麼每幀各自修得很好，連起來卻會閃爍？]</p>
+<p>
+  A denoiser may remove noise slightly differently in each frame. Each frame can look good alone,
+  but small changes in brightness, texture, or detail between frames are very noticeable when played
+  back. Temporal consistency means corresponding pixels should have similar values across time
+  unless the scene truly changes. It can be encouraged by using multiple input frames or enforced
+  as a post-process, as in Lai et al. (2018).
+</p>
 
 <h2>3. Comparison of Approaches</h2>
-<p>
-  <em>以下欄位內容是起始框架。請對照你引用的來源逐格確認，不能確認的格子要改掉或刪掉。</em>
-</p>
+<p><em>Sources for the table: see Section 6 (resources 1–4 and 6).</em></p>
 <table>
   <tr><th>Approach</th><th>Uses temporal info?</th><th>How motion is handled</th><th>Strength</th><th>Limitation</th></tr>
-  <tr><td>Frame-by-frame image denoising</td><td>No</td><td>Not handled</td><td>Simple; reuses image methods</td><td>May flicker between frames</td></tr>
-  <tr><td>Spatial-temporal patch methods (e.g., VBM3D)</td><td>Yes</td><td>Block/patch matching across frames</td><td>[TODO]</td><td>[TODO]</td></tr>
-  <tr><td>Optical-flow-based alignment + filtering</td><td>Yes</td><td>Estimated motion field used to warp neighbors</td><td>[TODO]</td><td>Flow errors can create artifacts</td></tr>
-  <tr><td>Deep learning with explicit alignment (e.g., EDVR)</td><td>Yes</td><td>[TODO]</td><td>[TODO]</td><td>[TODO]</td></tr>
-  <tr><td>Deep learning without explicit flow (e.g., FastDVDnet)</td><td>Yes</td><td>[TODO]</td><td>[TODO]</td><td>[TODO]</td></tr>
+  <tr><td>Frame-by-frame image denoising</td><td>No</td><td>Not handled</td><td>Simple; reuses image methods</td><td>May flicker between frames; ignores extra information</td></tr>
+  <tr><td>Patch-based spatial-temporal (VBM3D)</td><td>Yes</td><td>Block matching across frames</td><td>Strong non-learning baseline; no training data needed</td><td>Computationally heavy; matching can fail under large motion or occlusion</td></tr>
+  <tr><td>Optical-flow alignment + filtering</td><td>Yes</td><td>Estimated motion field warps neighboring frames</td><td>Dense, pixel-level alignment</td><td>Flow errors create ghosting/artifacts, especially under noise and occlusion</td></tr>
+  <tr><td>Deep learning with explicit alignment (EDVR)</td><td>Yes</td><td>Deformable convolution aligns features of neighbor frames</td><td>Handles large motion; high quality</td><td>Larger and slower model; needs training data</td></tr>
+  <tr><td>Deep learning without explicit flow (FastDVDnet)</td><td>Yes</td><td>Implicit: network learns from a short window of stacked frames</td><td>Fast, designed for near real-time use</td><td>Short temporal window; very large motion is harder</td></tr>
 </table>
 
 <h2>4. Real-World Applications</h2>
 <ol>
-  <li><strong>[Application 1, e.g., old film restoration]</strong>: [TODO: 說明 + 引用來源連結]</li>
-  <li><strong>[Application 2, e.g., low-light video / surveillance footage]</strong>: [TODO: 說明 + 引用來源連結]</li>
+  <li><strong>Old film restoration</strong>: Archival films contain noise, scratches, and flicker. Wan et al. (2022)
+    propose a learning-based approach for restoring degraded old films using temporal information.
+    Source: resource 6 below. [VERIFY: 確認論文內容與你的描述相符]</li>
+  <li><strong>Low-light video</strong>: Dark scenes have very strong noise, and temporal methods can help recover usable video.
+    Chen et al. (2019), "Seeing Motion in the Dark," is an example. Source: resource 7 below. [VERIFY]</li>
 </ol>
 
 <h2>5. Connections to Other Pages</h2>
 <p>
   <a href="traditional-image-denoising.html">Traditional Image Denoising</a>:
-  [TODO: 說明關係，例如 VBM3D 與 non-local means 的概念延伸。]
+  Video methods like VBM3D extend the idea of patch matching and collaborative filtering
+  from single images to groups of similar patches found across multiple frames.
 </p>
 <p>
   <a href="ai-image-restoration.html">AI-Based Image Restoration</a>:
-  [TODO: 說明關係，例如影片模型如何把單張圖的學習式方法擴展到多幀。]
+  Deep video models extend learned image denoisers by taking several frames as input, and add
+  mechanisms (alignment, fusion) to deal with motion.
 </p>
 <p class="meta">（連結檔名請改成組員實際的檔名。）</p>
 
 <h2>6. Annotated Resources</h2>
-<p><em>每筆都要有 (a) 完整標題與作者 (b) 類型與年份 (c) 可用連結 (d) 支持的概念 (e) 為何值得點開。以下書目資訊是我印象中的資料，請務必逐筆點開確認後再使用，並改成你自己的註解。</em></p>
 <ol>
   <li>
-    <strong>Tassano, Delon, Veit — "FastDVDnet: Towards Real-Time Deep Video Denoising Without Flow Estimation"</strong>
-    (paper, CVPR 2020).
+    <strong>Tassano, M., Delon, J., Veit, T. — "FastDVDnet: Towards Real-Time Deep Video Denoising Without Flow Estimation."</strong>
+    Research paper, CVPR 2020.
     <a href="https://arxiv.org/abs/1907.12043">arXiv:1907.12043</a><br>
-    Concept: learned spatial-temporal denoising without explicit flow. Why open: [TODO]
+    Concept: learned spatial-temporal denoising without explicit motion estimation.
+    Why open: it shows how a simple network can handle motion implicitly and run fast; the abstract is short and clear.
   </li>
   <li>
-    <strong>Dabov, Foi, Egiazarian — "Video Denoising by Sparse 3D Transform-Domain Collaborative Filtering"</strong>
-    (paper, EUSIPCO 2007). URL: [TODO: 找到官方或出版商連結]<br>
-    Concept: patch-based spatial-temporal denoising (VBM3D). Why open: [TODO]
+    <strong>Dabov, K., Foi, A., Egiazarian, K. — "Video Denoising by Sparse 3D Transform-Domain Collaborative Filtering" (VBM3D).</strong>
+    Conference paper, EUSIPCO 2007.
+    <a href="https://webpages.tuni.fi/foi/GCF-BM3D/">Official BM3D page (Tampere University)</a> [VERIFY: 確認此頁有列出該論文]<br>
+    Concept: patch-based spatial-temporal denoising using block matching.
+    Why open: the classical baseline that deep methods are compared against; connects directly to the Traditional Denoising page.
   </li>
   <li>
-    <strong>Wang et al. — "EDVR: Video Restoration with Enhanced Deformable Convolutional Networks"</strong>
-    (paper, CVPRW 2019).
+    <strong>Wang, X., Chan, K., Yu, K., Dong, C., Loy, C. C. — "EDVR: Video Restoration with Enhanced Deformable Convolutional Networks."</strong>
+    Research paper, CVPR Workshops 2019.
     <a href="https://arxiv.org/abs/1905.02716">arXiv:1905.02716</a><br>
-    Concept: alignment and fusion of multiple frames. Why open: [TODO]
+    Concept: feature-level alignment and fusion of multiple frames.
+    Why open: clearest example of explicit alignment inside a deep network.
   </li>
   <li>
-    <strong>Lai et al. — "Learning Blind Video Temporal Consistency"</strong>
-    (paper, ECCV 2018).
+    <strong>Lai, W.-S., Huang, J.-B., Wang, O., Shechtman, E., Yumer, E., Yang, M.-H. — "Learning Blind Video Temporal Consistency."</strong>
+    Research paper, ECCV 2018.
     <a href="https://arxiv.org/abs/1808.00449">arXiv:1808.00449</a><br>
-    Concept: flicker and temporal consistency. Why open: [TODO]
+    Concept: removing flicker from per-frame processed videos.
+    Why open: it defines the flicker problem and shows a post-processing fix.
   </li>
   <li>
-    <strong>[Software/tutorial, e.g., OpenCV documentation on video denoising]</strong>
-    ([type], [year]). URL: [TODO: 貼上你實際打開過的連結]<br>
-    Concept: [TODO]. Why open: [TODO]
+    <strong>OpenCV documentation — "Image Denoising" tutorial (includes fastNlMeansDenoisingMulti for image sequences).</strong>
+    Software tutorial, OpenCV project.
+    <a href="https://docs.opencv.org/4.x/d5/d69/tutorial_py_non_local_means.html">docs.opencv.org</a> [VERIFY: 確認連結可開、內容有提到多幀版本]<br>
+    Concept: multi-frame non-local means denoising in practice.
+    Why open: a hands-on entry point to try temporal denoising on your own clips.
+  </li>
+  <li>
+    <strong>Wan, Z., Zhang, B., Chen, D., Liao, J. — "Bringing Old Films Back to Life."</strong>
+    Research paper, CVPR 2022.
+    <a href="https://arxiv.org/abs/2203.17276">arXiv:2203.17276</a> [VERIFY: 編號與標題]<br>
+    Concept: restoring degraded old films (application).
+    Why open: a real-world restoration case study.
+  </li>
+  <li>
+    <strong>Chen, C., Chen, Q., Do, M. N., Koltun, V. — "Seeing Motion in the Dark."</strong>
+    Research paper, ICCV 2019. URL: [VERIFY: 自行搜尋官方/CVF 連結後貼上]<br>
+    Concept: low-light video enhancement (application).
+    Why open: shows how heavy noise in dark video is handled in practice.
+  </li>
+  <li>
+    <strong>Horn, B. K. P., Schunck, B. G. — "Determining Optical Flow."</strong>
+    Journal paper, Artificial Intelligence 17, 1981.
+    DOI: <a href="https://doi.org/10.1016/0004-3702(81)90024-2">10.1016/0004-3702(81)90024-2</a> [VERIFY]<br>
+    Concept: the classical formulation of optical flow, used for motion alignment.
+    Why open: the foundational reference for the motion-estimation idea in Section 2.3.
   </li>
 </ol>
 
 <h2>7. Learning Reflection and Verification</h2>
 <div class="box">
-  <p><strong>Key learning points:</strong> [TODO]</p>
-  <p><strong>A limitation / misconception:</strong> [TODO: 例如「只要多幀平均就能去噪」的盲點是什麼？]</p>
-  <p><strong>A verified claim:</strong> [TODO: 寫一句你的頁面中的技術主張，並標明在哪個來源的哪一處查證過。]</p>
-  <p><strong>Learning reflection (100–150 words):</strong> [TODO]</p>
+  <p><strong>Key learning points:</strong> Video has redundancy across time that single-image methods
+  ignore; motion must be handled before temporal information can be used safely; per-frame quality does not
+  guarantee a smooth video.</p>
+  <p><strong>A limitation / misconception:</strong> "Averaging several frames always removes noise."
+  This is only true for static content. With motion, averaging causes ghosting and blur, so frames must be aligned first,
+  and alignment itself can fail.</p>
+  <p><strong>A verified claim:</strong> FastDVDnet performs video denoising without explicit motion estimation
+  (per its title and abstract, resource 1). [VERIFY: 自己打開論文確認]</p>
+  <p><strong>Learning reflection (100–150 words):</strong>
+  [DRAFT — 請用自己的話改寫] Before this project I thought video denoising was just image denoising
+  applied many times. I learned that the time dimension is both an opportunity and a difficulty. Neighboring
+  frames give extra evidence about what a pixel should look like, but only if the motion between frames
+  is handled correctly. Otherwise the result has ghosting or flicker. Comparing classical methods like VBM3D with
+  deep models such as EDVR and FastDVDnet showed me the trade-off between quality, speed, and complexity.
+  The hardest part was understanding why a frame that looks clean alone can still cause flicker in playback.
+  Checking each source myself also taught me not to trust a summary before reading the original paper.</p>
 </div>
 
 <h2>AI and Source Use</h2>
-<p>[TODO: 誠實說明用了哪些 AI 工具、用在什麼用途（例如：協助整理頁面結構、提供 HTML 範本），以及你如何查證內容。]</p>
+<p>
+  I used Claude (an AI assistant) to produce an initial HTML template and a first draft of the text, comparison table,
+  and resource list. I then checked the technical claims and each citation against the original sources
+  [DRAFT — 完成查證後再保留這句，並改成你真正做過的事，例如你改寫了哪些部分、查了哪些來源]. AI output was not used as a source in itself.
+</p>
 
 <hr>
 <p class="meta">© [你的姓名] ([學號]) — Group [組別]. Diagram original unless credited.</p>
