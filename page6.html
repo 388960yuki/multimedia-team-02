@@ -1,0 +1,307 @@
+
+# Restoration Quality and Applications
+### Multimedia Denoising and Restoration
+
+**Author:** [Your Name]  
+**Student ID:** [Your Student ID]  
+**Topic:** Restoration Quality and Applications
+
+---
+
+# 1. Overview
+
+Multimedia restoration aims to recover useful information from degraded images, audio, and videos. However, removing noise does not always mean that the restoration result is successful. A good restoration should reduce unwanted degradation while preserving important details and providing a natural perceptual experience.
+
+Restoration quality can be evaluated using objective metrics and subjective human evaluation. Different types of multimedia require different evaluation methods.
+
+
+---
+
+# 2. Core Ideas
+
+## 2.1 Image Quality Assessment
+
+Three commonly used image quality metrics are Mean Squared Error (MSE), Peak Signal-to-Noise Ratio (PSNR), and Structural Similarity Index Measure (SSIM).
+
+- **MSE:** Measures the average squared pixel difference between a restored image and its reference image. A lower value indicates smaller numerical errors.
+- **PSNR:** Measures the ratio between the maximum possible pixel value and reconstruction error. A higher value generally indicates better numerical reconstruction.
+- **SSIM:** Evaluates image similarity based on luminance, contrast, and structural information. Its value is commonly between 0 and 1, with a value closer to 1 indicating greater structural similarity.
+
+### MSE Formula
+
+\[
+MSE=\frac{1}{MN}\sum_{i=1}^{M}\sum_{j=1}^{N}(I_{ij}-K_{ij})^2
+\]
+
+### PSNR Formula
+
+\[
+PSNR=10\log_{10}\left(\frac{MAX^2}{MSE}\right)
+\]
+
+### SSIM Formula
+
+\[
+SSIM(x,y)=
+\frac{(2\mu_x\mu_y+C_1)(2\sigma_{xy}+C_2)}
+{(\mu_x^2+\mu_y^2+C_1)(\sigma_x^2+\sigma_y^2+C_2)}
+\]
+
+
+---
+
+## 2.2 Audio Quality Assessment
+
+Audio quality assessment focuses on speech clarity, distortion, and listening experience.
+
+- **POLQA (ITU-T P.863):** An objective method for predicting perceived speech quality in telecommunication scenarios.
+- **ViSQOL:** An objective, full-reference metric that compares reference and test audio using spectro-temporal similarity.
+
+These metrics help evaluate whether audio restoration improves speech intelligibility and perceived listening quality.
+
+
+
+---
+
+## 2.3 Video Quality Assessment
+
+**VMAF (Video Multi-Method Assessment Fusion)** is a perceptual video quality metric developed by Netflix.
+
+It combines multiple quality-related features to estimate video quality. It is particularly useful for evaluating video encoding and streaming quality.
+
+Subjective evaluation can also be used to understand how viewers perceive video quality.
+
+
+
+---
+
+## 2.4 Perceptual Quality and Limitations
+
+Objective metrics provide numerical results, but they cannot fully represent human perception.
+
+For example, an image may achieve a high PSNR score while still appearing blurry or unnatural.
+
+Therefore, objective measurements should be combined with visual inspection or listening tests.
+
+
+
+---
+
+# 3. Comparison of Restoration Quality Metrics
+
+| Metric | Media Type | Evaluation Focus | Better Result |
+|---|---|---|---|
+| MSE | Image | Pixel error | Lower |
+| PSNR | Image | Reconstruction error | Higher |
+| SSIM | Image | Structural similarity | Higher |
+| POLQA | Speech | Perceived speech quality | Higher |
+| ViSQOL | Audio / Speech | Perceived audio similarity | Higher |
+| VMAF | Video | Perceptual video quality | Higher |
+
+
+
+**Important Note:**
+
+These metrics have different scoring systems and evaluation purposes. Their numerical scores should not be directly compared with one another. Full-reference metrics also require an appropriate reference signal or image.
+
+
+
+### Restoration Evaluation Workflow
+
+```mermaid
+flowchart TD
+    A["Degraded Multimedia"] --> B["Restoration Process"]
+    B --> C["Restored Multimedia"]
+    C --> D{"Media Type"}
+    D --> E["Image"]
+    D --> F["Audio"]
+    D --> G["Video"]
+    E --> H["MSE / PSNR / SSIM"]
+    F --> I["POLQA / ViSQOL"]
+    G --> J["VMAF / Subjective Evaluation"]
+    H --> K["Quality Analysis"]
+    I --> K
+    J --> K
+    K --> L["Perceptual Evaluation"]
+    L --> M["Practical Applications"]
+```
+
+*Figure 1. Multimedia Restoration Quality Evaluation Workflow.*
+
+
+
+---
+
+# 4. Real-World Applications
+
+## 4.1 Video Streaming Services
+
+Video streaming platforms can use VMAF to evaluate video quality under different encoding conditions.
+
+This helps developers compare video versions and make better encoding decisions while balancing visual quality and bandwidth usage.
+
+**Reference:** Netflix VMAF Project  
+https://github.com/Netflix/vmaf
+
+
+
+## 4.2 Speech Communication Systems
+
+In telecommunication systems, speech quality is important for clear communication.
+
+POLQA (ITU-T P.863) can objectively predict perceived speech quality by comparing reference and degraded speech signals. It can support the evaluation of speech processing and communication systems.
+
+**Reference:** ITU-T Recommendation P.863  
+https://www.itu.int/rec/T-REC-P.863
+
+
+
+---
+
+# 5. Connections to Other Pages/Sections
+
+Restoration quality assessment is closely related to other sections of Multimedia Denoising and Restoration.
+
+- **Traditional Image Denoising:** MSE, PSNR, and SSIM can be used to evaluate the quality of images processed by traditional filtering methods.
+- **AI-Based Image Restoration:** These metrics help compare restored images produced by AI models with reference images.
+- **Audio Noise Reduction:** POLQA and ViSQOL provide ways to evaluate speech and audio enhancement quality.
+- **Video Denoising and Restoration:** VMAF and subjective evaluation can help assess the perceptual quality of restored videos.
+
+
+
+### Related Pages
+
+- [Traditional Image Denoising](./traditional-image-denoising.md)
+- [AI-Based Image Restoration](./ai-based-image-restoration.md)
+- [Audio Noise Reduction](./audio-noise-reduction.md)
+- [Video Denoising and Restoration](./video-denoising-and-restoration.md)
+
+*Note: Update the relative links according to the actual filenames used by the group.*
+
+---
+
+# 6. Annotated Resources
+
+## Resource 1: SSIM Original Research Paper
+
+- **Title:** Image Quality Assessment: From Error Visibility to Structural Similarity
+- **Authors:** Zhou Wang, Alan C. Bovik, Hamid R. Sheikh, and Eero P. Simoncelli.
+- **Year:** 2004
+- **Type:** IEEE Academic Paper
+- **DOI:** https://doi.org/10.1109/TIP.2003.819861
+- **Supported Concept:** SSIM and perceptual image quality assessment.
+- **Why Read It:** This original research paper explains why image quality assessment should consider structural information rather than only pixel-level errors.
+
+
+
+
+- **Title:** Metrics — scikit-image Documentation
+- **Organization:** scikit-image Development Team
+- **Type:** Technical Documentation
+- **URL:** https://scikit-image.org/docs/stable/api/skimage.metrics.html
+- **Supported Concept:** MSE, PSNR, and SSIM.
+- **Why Read It:** Provides technical definitions and implementation documentation for commonly used image quality metrics.
+
+
+
+## Resource 3: ITU-T Recommendation P.863
+
+- **Title:** Perceptual Objective Listening Quality Prediction
+- **Organization:** International Telecommunication Union (ITU-T)
+- **Year:** 2018 edition
+- **Type:** International Technical Recommendation
+- **URL:** https://www.itu.int/rec/T-REC-P.863
+- **Supported Concept:** POLQA and objective speech quality assessment.
+- **Why Read It:** Explains how perceived speech quality can be predicted objectively in telecommunication scenarios.
+
+
+
+## Resource 4: ViSQOL
+
+- **Title:** ViSQOL – Virtual Speech Quality Objective Listener
+- **Organization:** Google
+- **Type:** Open-Source Software Repository
+- **URL:** https://github.com/google/visqol
+- **Supported Concept:** Objective speech and audio quality assessment.
+- **Why Read It:** Demonstrates an actual implementation of a full-reference perceptual audio quality metric.
+
+
+## Resource 5: VMAF
+
+- **Title:** VMAF – Video Multi-Method Assessment Fusion
+- **Organization:** Netflix
+- **Type:** Open-Source Software Repository
+- **URL:** https://github.com/Netflix/vmaf
+- **Supported Concept:** Perceptual video quality assessment.
+- **Why Read It:** Introduces a practical video quality assessment tool and explains how multiple features are combined to estimate perceptual video quality.
+
+
+## Resource 6: ITU-T Recommendation P.910
+
+- **Title:** Subjective Video Quality Assessment Methods for Multimedia Applications
+- **Organization:** International Telecommunication Union (ITU-T)
+- **Type:** International Technical Recommendation
+- **URL:** https://www.itu.int/rec/T-REC-P.910
+- **Supported Concept:** Subjective video quality assessment.
+- **Why Read It:** Describes standardized subjective assessment methods and explains how human perception can be used to evaluate video quality.
+
+
+
+---
+
+# 7. Learning Reflection and Verification
+
+## 7.1 Learning Reflection
+
+### English
+
+Through this project, I learned that multimedia restoration is not only about removing noise or improving visual and audio quality. It is also important to evaluate whether the restored results preserve useful information and meet human expectations.
+
+I became familiar with several quality assessment metrics, including MSE, PSNR, SSIM, POLQA, ViSQOL, and VMAF. I also learned that different media require different evaluation methods.
+
+One important lesson is that a higher numerical score does not always mean a better perceptual experience. Therefore, objective measurements should be combined with subjective evaluation to achieve a more reliable assessment of multimedia restoration.
+
+
+
+## 7.2 Key Learning Points
+
+- Different multimedia types require different quality assessment metrics.
+- Objective scores do not always represent human perception.
+- Reference-based metrics require appropriate reference data.
+- Combining objective and subjective evaluation provides a more complete assessment.
+
+
+## 7.3 Limitation and Misconception
+
+**Misconception:**
+
+A higher PSNR or VMAF score always means that the restored multimedia looks or sounds better.
+
+**Correction:**
+
+Objective metrics measure specific quality characteristics, but they cannot completely represent human perception. The evaluation method should match the media type and application.
+
+
+
+## 7.4 Verified Claim
+
+**Claim:**
+
+SSIM evaluates image similarity by considering structural information, while MSE measures pixel-level squared error.
+
+**Verification:**
+
+This distinction is supported by the original SSIM paper by Wang et al. (2004) and the official scikit-image metrics documentation.
+
+
+
+## 7.5 AI and Source Use Statement
+
+### English
+
+Generative AI tools were used to assist with topic organization, bilingual explanations, and initial writing drafts. Technical information and references were checked against academic publications, official technical recommendations, and software documentation. The final content was reviewed and edited by the student.
+
+
+---
+
+**End of Section 6 – Restoration Quality and Applications**
