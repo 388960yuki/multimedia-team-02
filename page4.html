@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audio Noise Reduction | Group 02</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --secondary: #2563eb;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  nav {
+    background: var(--primary);
+    padding: 1rem 5%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  nav .brand { color: #fff; font-weight: 700; font-size: 1.1rem; text-decoration: none; }
+  nav .links { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+  nav .links a { color: #e2e8f0; text-decoration: none; font-size: 0.9rem; padding: 0.3rem 0.6rem; border-radius: 4px; }
+  nav .links a:hover, nav .links a.active { background: var(--secondary); color: #fff; }
+
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    color: #fff;
+    padding: 4rem 5%;
+    text-align: center;
+  }
+  header h1 { font-size: 2.2rem; margin-bottom: 0.8rem; }
+  header p { font-size: 1.05rem; opacity: 0.9; max-width: 700px; margin: 0 auto; }
+
+  main { max-width: 1100px; margin: 2.5rem auto; padding: 0 5%; }
+  section { margin-bottom: 3rem; }
+  h2 { font-size: 1.5rem; color: var(--primary); margin-bottom: 1rem; border-left: 4px solid var(--secondary); padding-left: 0.8rem; }
+  h3 { font-size: 1.15rem; color: var(--text); margin: 1.2rem 0 0.5rem; }
+  p { margin-bottom: 0.8rem; }
+  a { color: var(--secondary); }
+  a:hover { color: var(--primary); }
+
+  .info-box {
+    background: var(--card-bg);
+    padding: 1.8rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+  }
+  .info-box ol, .info-box ul { margin-left: 1.5rem; margin-top: 0.8rem; }
+  .info-box li { margin-bottom: 0.8rem; }
+  .info-box > :last-child { margin-bottom: 0; }
+
+  .meta { color: var(--muted); font-size: 0.95rem; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin: 1rem 0;
+  }
+  th, td { padding: 0.9rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); font-size: 0.93rem; }
+  th { background: #f1f5f9; color: var(--primary); font-weight: 600; }
+  .table-wrap { overflow-x: auto; }
+
+  figure { margin: 1.5rem 0; text-align: center; background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.2rem; }
+  figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.5rem; }
+  svg { max-width: 100%; height: auto; }
+
+  .box { background: var(--card-bg); border: 1px solid var(--border); border-left: 4px solid var(--secondary); border-radius: 8px; padding: 1.2rem 1.5rem; margin-bottom: 1rem; }
+  .formula { text-align: center; font-size: 1.25rem; font-weight: 600; color: var(--primary); margin: 1rem 0; }
+
+  /* 第四點實際應用的卡片網格樣式 */
+  .app-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.2rem;
+    margin-top: 1rem;
+  }
+  .app-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--secondary);
+    border-radius: 8px;
+    padding: 1.4rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+  }
+  .app-card h3 { margin-top: 0; color: var(--primary); font-size: 1.1rem; }
+  .app-tag {
+    display: inline-block;
+    background: #eff6ff;
+    color: var(--primary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    margin-top: 0.5rem;
+  }
+
+  /* 第五點跨頁面串聯卡片樣式 */
+  .link-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.2rem;
+    margin-top: 1rem;
+  }
+  .link-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 1.4rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .link-card h3 { margin-top: 0; color: var(--primary); font-size: 1.1rem; }
+  .btn-link {
+    display: inline-block;
+    margin-top: 0.8rem;
+    padding: 0.45rem 0.9rem;
+    background: var(--secondary);
+    color: #fff !important;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    align-self: flex-start;
+  }
+  .btn-link:hover { background: var(--primary); }
+
+  hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0 1rem; }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    background: #e2e8f0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 3rem;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="brand">Multimedia Team 02</a>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="page1.html">1. Noise</a>
+    <a href="page2.html">2. Traditional</a>
+    <a href="page3.html">3. AI Restoration</a>
+    <a href="page4.html" class="active">4. Audio</a>
+    <a href="1140328video-denoising.html">5. Video</a>
+    <a href="page6.html">6. Evaluation</a>
+    <a href="resources.html">Resource Library</a>
+  </div>
+</nav>
+
+<header>
+  <h1>Audio Noise Reduction</h1>
+  <p>Topic 2: Multimedia Denoising and Restoration · Section 4</p>
+  <p style="margin-top:0.6rem; font-size:0.95rem;">
+    Author: [孫偉誠] ([s1140332]) · Section owner: Audio Noise Reduction · Group [2]
+  </p>
+</header>
+
+<main>
+
+<section>
+<h2>1. Overview</h2>
+<div class="info-box">
+<p>
+  Unlike two-dimensional images, audio is a one-dimensional waveform that evolves continuously over time.
+  Background interference—such as fan hum, street traffic, or circuit hiss—frequently overlaps with human
+  speech across both time and frequency. In the standard additive noise model:
+</p>
+<p class="formula">y(t) = s(t) + n(t)</p>
+<p>
+  Here <em>s(t)</em> is the target clean speech, <em>n(t)</em> is additive background noise, and <em>y(t)</em>
+  is the degraded recording. Because simple volume cuts distort voice clarity, modern audio restoration
+  converts the waveform into the <strong>time-frequency domain</strong> via the Short-Time Fourier Transform (STFT)
+  to separate speech harmonics from noise (Loizou, 2013).
+</p>
+</div>
+</section>
+
+<section>
+<h2>2. Core Ideas</h2>
+
+<h3>2.1 Noise gating (Time domain)</h3>
+<p>
+  <strong>Noise gating</strong> operates as an amplitude-controlled switch in the time domain. When the input
+  signal falls below a set volume <em>threshold</em>, the gate attenuates or mutes the audio; when speech
+  exceeds the threshold, the gate opens. Key controls include <strong>attack</strong> (opening speed),
+  <strong>hold</strong> (minimum open duration), and <strong>release</strong> (fade-out speed). It is fast
+  and effective for removing room tone during pauses, though background noise remains audible while the
+  person speaks.
+</p>
+
+<h3>2.2 Spectral subtraction (Frequency domain)</h3>
+<p>
+  <strong>Spectral subtraction</strong> estimates the average noise spectrum during non-speech pauses and
+  subtracts it from each noisy speech frame while retaining the original noisy phase (Boll, 1979):
+</p>
+<p class="formula">|Ŝ(f)| = max(|Y(f)| &minus; &alpha;|N̂(f)|, &beta;|N̂(f)|)</p>
+<p>
+  Here <em>&alpha;</em> is an over-subtraction factor and <em>&beta;</em> is a spectral floor that prevents
+  negative magnitudes. While effective for steady noises like air conditioners, aggressive subtraction creates
+  isolated random spectral peaks heard as metallic <strong>"musical noise."</strong>
+</p>
+
+<h3>2.3 Wiener filtering (Statistical estimation)</h3>
+<p>
+  <strong>Wiener filtering</strong> applies an optimal linear gain filter between 0 and 1 that minimizes the
+  Mean Square Error (MSE) between the estimated and true clean signals. Rather than hard subtraction, it
+  scales each frequency bin smoothly based on the local Signal-to-Noise Ratio (SNR):
+</p>
+<p class="formula">H(f) = P<sub>s</sub>(f) / (P<sub>s</sub>(f) + P<sub>n</sub>(f)) = SNR(f) / (SNR(f) + 1)</p>
+<p>
+  Because gain transitions smoothly with SNR, Wiener filtering greatly reduces musical noise compared to
+  spectral subtraction, though sudden speech onsets can sound slightly muffled if SNR tracking lags.
+</p>
+
+<h3>2.4 Time-frequency speech enhancement</h3>
+<p>
+  <strong>Time-frequency (T-F) speech enhancement</strong> frames denoising as estimating a two-dimensional
+  <strong>Time-Frequency Mask</strong> (such as an Ideal Ratio Mask) across a spectrogram. Classical statistical
+  approaches rely on Minimum Mean Square Error Short-Time Spectral Amplitude (MMSE-STSA) estimators
+  (Ephraim &amp; Malah, 1984), whereas modern deep learning models (e.g., RNNoise, DeepFilterNet) predict
+  T-F masks directly from paired spectrograms to suppress unpredictable, <strong>non-stationary noise</strong>
+  such as keyboard typing or traffic.
+</p>
+
+<figure>
+  <svg viewBox="0 0 760 150" xmlns="http://w3.org" role="img" aria-label="Time-Frequency Audio Noise Reduction Pipeline">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+      </marker>
+    </defs>
+    <rect x="10" y="35" width="120" height="60" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="70" y="61" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">Noisy Audio</text>
+    <text x="70" y="79" text-anchor="middle" font-size="11" fill="#64748b">Framing &amp; Window</text>
+
+    <line x1="130" y1="65" x2="162" y2="65" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <rect x="165" y="35" width="115" height="60" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="222" y="61" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">STFT</text>
+    <text x="222" y="79" text-anchor="middle" font-size="11" fill="#64748b">Magnitude + Phase</text>
+
+    <line x1="280" y1="65" x2="312" y2="65" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <rect x="315" y="35" width="135" height="60" rx="6" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="382" y="61" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">Gain / T-F Mask</text>
+    <text x="382" y="79" text-anchor="middle" font-size="11" fill="#1e293b">Sub / Wiener / DNN</text>
+
+    <line x1="450" y1="65" x2="482" y2="65" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <rect x="485" y="35" width="115" height="60" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="542" y="61" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">ISTFT</text>
+    <text x="542" y="79" text-anchor="middle" font-size="11" fill="#64748b">Overlap-Add</text>
+
+    <line x1="600" y1="65" x2="632" y2="65" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <rect x="635" y="35" width="115" height="60" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="692" y="61" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">Clean Audio</text>
+    <text x="692" y="79" text-anchor="middle" font-size="11" fill="#64748b">Reconstructed ŝ(t)</text>
+  </svg>
+  <figcaption>Figure 1. Standard time-frequency speech enhancement pipeline using Short-Time Fourier Transform (STFT) and spectral masking (Author: [2K7]).</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>3. Comparison of Audio Noise Reduction Methods</h2>
+<p>
+  Choosing an audio denoising algorithm requires balancing latency, computational cost, and noise characteristics.
+  The table below compares the four core techniques across operational parameters:
+</p>
+<div class="table-wrap">
+<table>
+  <tr>
+    <th>Method</th>
+    <th>Domain</th>
+    <th>Best noise type</th>
+    <th>Needs noise-only sample?</th>
+    <th>Primary artifact / limitation</th>
+    <th>Latency &amp; cost</th>
+  </tr>
+  <tr>
+    <td><strong>Noise Gating</strong></td>
+    <td>Time</td>
+    <td>Low-level room tone &amp; mic bleed between phrases</td>
+    <td>No (uses volume threshold)</td>
+    <td>Noise remains behind active speech; abrupt "breathing" cutoffs</td>
+    <td>Near-zero latency; very low CPU</td>
+  </tr>
+  <tr>
+    <td><strong>Spectral Subtraction</strong></td>
+    <td>Frequency</td>
+    <td>Stationary noise (fans, air conditioners, tape hiss)</td>
+    <td>Yes (during silent pauses)</td>
+    <td>Metallic "musical noise" caused by over-subtraction</td>
+    <td>Low latency; low CPU</td>
+  </tr>
+  <tr>
+    <td><strong>Wiener Filtering</strong></td>
+    <td>Frequency</td>
+    <td>Stationary to slowly varying background noise</td>
+    <td>Yes (for initial noise PSD)</td>
+    <td>Slight muffling of rapid speech consonants at low SNR</td>
+    <td>Low latency; low–moderate CPU</td>
+  </tr>
+  <tr>
+    <td><strong>T-F Speech Enhancement</strong></td>
+    <td>Time-Frequency</td>
+    <td>Non-stationary noise (traffic, keyboard typing, chatter)</td>
+    <td>No (learned via DNN or tracked)</td>
+    <td>Requires neural network weights or complex SNR tracking</td>
+    <td>10–30 ms frame latency; moderate–high CPU/NPU</td>
+  </tr>
+</table>
+</div>
+</section>
+
+<section>
+<h2>4. Real-World Applications</h2>
+<p>
+  Audio noise reduction is embedded across consumer electronics, communications, and media production workflows.
+  Different industries combine classical DSP filters with modern neural T-F masks depending on hardware limits:
+</p>
+
+<div class="app-grid">
+  <div class="app-card">
+    <h3>4.1 Video Conferencing &amp; VoIP</h3>
+    <p>
+      Platforms such as Zoom, Microsoft Teams, and Discord use hybrid DSP and neural time-frequency enhancers
+      (such as RNNoise and NVIDIA Broadcast) to strip out keyboard clicks, barking dogs, and café chatter in
+      real time while preserving voice naturalness under strict low-latency budgets (&lt; 20 ms).
+    </p>
+    <span class="app-tag">T-F Enhancement · Neural Masks</span>
+  </div>
+
+  <div class="app-card">
+    <h3>4.2 Hearing Aids &amp; TWS Earbuds</h3>
+    <p>
+      Modern hearing aids and true wireless earbuds rely on ultra-low-power Wiener filters and statistical
+      MMSE estimators paired with directional beamforming microphones to improve speech intelligibility in
+      crowded restaurants without draining small battery cells.
+    </p>
+    <span class="app-tag">Wiener Filtering · MMSE-STSA</span>
+  </div>
+
+  <div class="app-card">
+    <h3>4.3 Live Streaming &amp; Podcasting</h3>
+    <p>
+      Broadcasters and podcasters chain a real-time <strong>Noise Gate</strong> in OBS or hardware mixers to mute
+      breathing and room hum between sentences, followed by post-production <strong>Spectral Subtraction</strong>
+      (e.g., Audacity or iZotope RX) sampled from a 2-second "room tone" clip.
+    </p>
+    <span class="app-tag">Noise Gating · Spectral Subtraction</span>
+  </div>
+
+  <div class="app-card">
+    <h3>4.4 Automatic Speech Recognition (ASR)</h3>
+    <p>
+      Smart speakers and voice assistants apply front-end time-frequency speech enhancement before feeding
+      audio into ASR models (such as Whisper), preventing background television audio or kitchen appliances from
+      causing transcription errors.
+    </p>
+    <span class="app-tag">T-F Enhancement · Front-End DSP</span>
+  </div>
+
+  <div class="app-card">
+    <h3>4.5 Forensic &amp; Archival Audio Restoration</h3>
+    <p>
+      Audio engineers and forensic analysts use multi-band spectral subtraction and adaptive Wiener filtering
+      to remove 50/60 Hz power-line hum, vinyl crackle, and magnetic tape hiss from historical recordings or
+      low-SNR surveillance evidence.
+    </p>
+    <span class="app-tag">Spectral Subtraction · Wiener Filtering</span>
+  </div>
+
+  <div class="app-card">
+    <h3>4.6 Telecommunications &amp; Mobile Calls</h3>
+    <p>
+      Cellular modems integrate ITU-T compliant noise suppression algorithms to clean voice signals captured
+      inside moving vehicles or windy streets before low-bitrate speech codecs (like EVS or AMR-WB) compress
+      the audio for transmission.
+    </p>
+    <span class="app-tag">Wiener Filtering · Statistical T-F</span>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>5. Connections to Other Sections</h2>
+<p>
+  Audio noise reduction builds upon foundational signal degradation models and leads directly into objective
+  and perceptual quality evaluation across multimedia formats:
+</p>
+
+<div class="link-grid">
+  <div class="link-card">
+    <div>
+      <h3>&larr; Section 1: Multimedia Noise and Degradation</h3>
+      <p>
+        Review how acoustic background noise, electronic circuit hiss, and 50/60 Hz mains hum originate during
+        signal capture and transmission, and why overlapping time-frequency interference requires specialized
+        filtering compared to spatial image noise.
+      </p>
+    </div>
+    <a href="page1.html" class="btn-link">Go to 1. Noise &amp; Degradation</a>
+  </div>
+
+  <div class="link-card">
+    <div>
+      <h3>Section 6: Restoration Quality &amp; Applications &rarr;</h3>
+      <p>
+        Explore how denoised speech is evaluated beyond simple SNR—comparing objective audio metrics (such as
+        PESQ, STOI, and SI-SDR) against perceptual listening quality and musical noise artifacts.
+      </p>
+    </div>
+    <a href="page6.html" class="btn-link">Go to 6. Evaluation</a>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>6. References</h2>
+<div class="info-box">
+  <ol>
+    <li>Boll, S. F. (1979). Suppression of acoustic noise in speech using spectral subtraction. <em>IEEE Transactions on Acoustics, Speech, and Signal Processing</em>, 27(2), 113–120.</li>
+    <li>Ephraim, Y., &amp; Malah, D. (1984). Speech enhancement using a minimum-mean square error short-time spectral amplitude estimator. <em>IEEE Transactions on Acoustics, Speech, and Signal Processing</em>, 32(6), 1109–1121.</li>
+    <li>Loizou, P. C. (2013). <em>Speech Enhancement: Theory and Practice</em> (2nd ed.). CRC Press.</li>
+    <li>Valin, J.-M. (2018). A hybrid DSP/deep learning approach to real-time full-band speech enhancement (RNNoise). <em>IEEE International Workshop on Multimedia Signal Processing (MMSP)</em>.</li>
+    <li>Schröter, H., Escalante-B., A. N., Rosenkranz, T., &amp; Maier, A. (2022). DeepFilterNet: A low complexity speech enhancement framework for full-band audio based on deep filtering. <em>IEEE ICASSP</em>.</li>
+    <li>Rix, A. W., Beerends, J. G., Hollier, M. P., &amp; Hekstra, A. P. (2001). Perceptual evaluation of speech quality (PESQ)—a new method for speech quality assessment of telephone networks and codecs. <em>IEEE ICASSP</em>, 2, 749–752.</li>
+  </ol>
+</div>
+</section>
+
+</main>
+
+<footer>
+  Multimedia Systems &amp; Applications · Group 02 · Section 4: Audio Noise Reduction
+</footer>
+
+</body>
