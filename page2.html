@@ -1,383 +1,349 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Traditional Image Denoising | Group 02</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Traditional Image Denoising | Multimedia Denoising & Restoration</title>
   <style>
     :root {
-      --primary: #1e3a8a;
-      --secondary: #2563eb;
-      --bg: #f1f5f9;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #2563eb;
+      --bg: #f8fafc;
       --card-bg: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
+      --text-main: #1e293b;
+      --text-muted: #475569;
       --border: #e2e8f0;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      font-size: 0.95rem;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    /* 頂部導覽列 */
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.68;
+    }
+
     nav {
-      background: var(--primary);
-      padding: 0.85rem 5%;
+      background-color: #0f172a;
+      padding: 0.85rem 1.5rem;
       position: sticky;
       top: 0;
       z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+
+    .nav-container {
+      max-width: 1050px;
+      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 0.8rem;
+      justify-content: space-between;
+      gap: 0.75rem;
     }
-    nav .brand { color: #fff; font-weight: 700; font-size: 1.05rem; text-decoration: none; }
-    nav .links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    nav .links a {
-      color: #dbeafe;
-      text-decoration: none;
-      font-size: 0.85rem;
-      padding: 0.3rem 0.65rem;
-      border-radius: 4px;
-    }
-    nav .links a:hover, nav .links a.active { background: var(--secondary); color: #fff; font-weight: 600; }
 
-    /* 置中藍色橫幅 */
-    header {
-      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
-      color: #fff;
-      padding: 2.6rem 5%;
-      text-align: center;
-    }
-    header h1 { font-size: 1.95rem; margin-bottom: 0.4rem; }
-    header .sub { font-size: 0.95rem; opacity: 0.92; margin-bottom: 0.25rem; }
-    header .meta { font-size: 0.85rem; opacity: 0.85; }
-
-    /* 主要卡片容器 */
-    main { max-width: 920px; margin: 2rem auto; padding: 0 4%; }
-    section {
-      background: var(--card-bg);
-      padding: 1.8rem 2rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      margin-bottom: 1.4rem;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-    }
-    h2 {
-      font-size: 1.25rem;
-      color: var(--primary);
-      margin-bottom: 0.9rem;
-      border-left: 4px solid var(--secondary);
-      padding-left: 0.7rem;
-    }
-    h3 { font-size: 1.02rem; color: var(--text); margin: 1.1rem 0 0.45rem; }
-    p { margin-bottom: 0.85rem; }
-    ul, ol { margin-left: 1.4rem; margin-bottom: 0.85rem; }
-    li { margin-bottom: 0.55rem; }
-    a { color: var(--secondary); text-decoration: underline; }
-
-    /* 公式方塊 */
-    .formula-box {
-      background: #f1f5f9;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.9rem;
-      text-align: center;
-      font-family: "Courier New", Courier, monospace;
+    .nav-brand {
+      color: #ffffff;
       font-weight: 700;
       font-size: 1.05rem;
-      margin: 1rem 0;
-      color: #0f172a;
+      text-decoration: none;
     }
 
-    /* 表格樣式 */
-    table { width: 100%; border-collapse: collapse; margin: 0.8rem 0; font-size: 0.88rem; }
-    th, td { padding: 0.65rem 0.75rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { background: #f8fafc; color: var(--primary); font-weight: 600; border-top: 1px solid var(--border); }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
 
-    /* 內建圖表區 */
-    .diagram-wrap {
-      margin: 1.4rem 0 0.5rem;
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.88rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    .nav-links a:hover {
+      background-color: rgba(255,255,255,0.1);
+      color: #ffffff;
+    }
+
+    .nav-links a.active {
+      background-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #2563eb 100%);
+      color: #ffffff;
+      padding: 3rem 1.5rem;
       text-align: center;
+      margin-bottom: 2rem;
     }
-    .diagram-wrap svg {
+
+    header.hero h1 {
+      font-size: 2.1rem;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    header.hero .subtitle {
+      font-size: 1.05rem;
+      color: #dbeafe;
+      margin-bottom: 0.75rem;
+    }
+
+    header.hero .author-badge {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.16);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      color: #ffffff;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto 4rem auto;
+      padding: 0 1.25rem;
+    }
+
+    section.card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    h2 {
+      color: var(--primary-dark);
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--primary-light);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h3 {
+      color: #0f172a;
+      font-size: 1.1rem;
+      margin: 1.25rem 0 0.5rem 0;
+    }
+
+    p {
+      margin-bottom: 0.9rem;
+    }
+
+    ul, ol {
+      margin-left: 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    li {
+      margin-bottom: 0.55rem;
+    }
+
+    .filter-group {
+      background-color: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 1rem;
+    }
+
+    .filter-group h3 {
+      margin-top: 0;
+      color: var(--primary-dark);
+    }
+
+    figure {
+      margin: 1.25rem 0 0.5rem 0;
+      text-align: center;
+      background: #f8fafc;
+      padding: 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    figure img {
       max-width: 100%;
       height: auto;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #f8fafc;
-    }
-    .caption {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 0.5rem;
-      text-align: center;
+      border-radius: 6px;
     }
 
-    /* 資源列表與反思 */
-    .res-list li { margin-bottom: 0.95rem; }
-    .res-detail { display: block; margin-top: 0.15rem; color: #334155; }
+    figcaption {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin-top: 0.75rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      padding: 0.75rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background-color: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .resource-item {
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 0.85rem;
+      background-color: #fcfdfe;
+    }
+
+    .resource-title {
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+    }
+
+    .resource-meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .reflection-box {
+      background-color: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .ai-box {
+      background-color: #f1f5f9;
+      border-left: 4px solid #64748b;
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
 
     footer {
       text-align: center;
-      padding: 1.6rem 5%;
-      background: #e2e8f0;
-      color: var(--muted);
-      font-size: 0.82rem;
-      margin-top: 2.5rem;
+      padding: 1.5rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    @media (max-width: 640px) {
+      section.card {
+        padding: 1.25rem;
+      }
+      header.hero h1 {
+        font-size: 1.65rem;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- 頂部導覽列 -->
   <nav>
-    <a href="index.html" class="brand">Multimedia Team 02</a>
-    <div class="links">
-      <a href="index.html">Home</a>
-      <a href="page1.html">1. Noise</a>
-      <a href="page2.html" class="active">2. Traditional</a>
-      <a href="page3.html">3. AI Restoration</a>
-      <a href="page4.html">4. Audio</a>
-      <a href="page5.html">5. Video</a>
-      <a href="page6.html">6. Evaluation</a>
-      <a href="resources.html">Resource Library</a>
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">Multimedia Denoising Hub</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="page1.html">1. Noise</a>
+        <a href="page2.html" class="active">2. Traditional</a>
+        <a href="page3.html">3. AI Restoration</a>
+        <a href="page4.html">4. Audio</a>
+        <a href="page5.html">5. Video</a>
+        <a href="page6.html">6. Evaluation</a>
+        <a href="resources.html">Resource Library</a>
+      </div>
     </div>
   </nav>
 
-  <!-- 橫幅標題區（請將下方 [你的姓名] 與 [你的學號] 替換為真實資料） -->
-  <header>
+  <header class="hero">
+    <div class="subtitle">Topic 2: Multimedia Denoising and Restoration — Section 2</div>
     <h1>Traditional Image Denoising</h1>
-    <div class="sub">Topic 2: Multimedia Denoising and Restoration · Section 2</div>
-    <div class="meta">Author: [王鳳儀] ([1140458]) · Section owner: Traditional Image Denoising · Group 02</div>
+    <div class="author-badge">Author: [王鳳儀] ([1140458]) &bull; Section Owner: Traditional Image Denoising</div>
   </header>
 
   <main>
-    <!-- 1. Overview -->
-    <section>
+    <section class="card">
       <h2>1. Overview</h2>
       <p>
-        Once image degradation is modeled as noise added to a clean signal (see Section 1), traditional image denoising attempts to estimate the original pixel intensity using spatial-domain neighborhood filters. Most classical spatial filters compute a weighted combination of nearby pixels inside a sliding window:
+        Traditional spatial image denoising restores clean pixel values directly on the 2D image grid using local or non-local neighborhood information (Wittwer, 2023). The core challenge is balancing <strong>noise smoothing</strong> against <strong>detail retention</strong>.
       </p>
-      <div class="formula-box">
-        f&#770;(x, y) = &Sigma; w(x, y; i, j) &middot; g(i, j)
-      </div>
       <p>
-        Here <strong>g(i, j)</strong> is the observed noisy pixel, <strong>f&#770;(x, y)</strong> is the restored output, and <strong>w(x, y; i, j)</strong> defines how strongly each neighbor contributes (Gonzalez &amp; Woods, 2018, Ch. 3). Designing these weights creates the central challenge of traditional denoising: suppressing random noise while retaining sharp edges and fine textures.
+        Because random noise and sharp object edges both appear as rapid intensity changes (high-frequency signals), strong smoothing often blurs edges, while weak filtering leaves visible grain. Classical filters solve this problem in different ways—evolving from simple spatial averaging to edge-aware and patch-based weighting.
       </p>
     </section>
 
-    <!-- 2. Core Ideas -->
-    <section>
-      <h2>2. Core Ideas</h2>
+    <section class="card">
+      <h2>2. Core Ideas: Five Classical Spatial Filters</h2>
 
-      <h3>2.1 Linear spatial filters</h3>
-      <ul>
-        <li><strong>Mean (box) filter</strong> replaces each pixel with the unweighted average of its <em>k &times; k</em> neighborhood. It is fast and reduces Gaussian noise, but treats edges and noise identically, causing noticeable blurring.</li>
-        <li><strong>Gaussian filter</strong> assigns higher weights to pixels closer to the window center following a bell-shaped Gaussian kernel. It produces smoother transitions than a box filter without ringing, yet still blurs high-contrast object boundaries.</li>
-      </ul>
-
-      <h3>2.2 Non-linear and edge-preserving filters</h3>
-      <ul>
-        <li><strong>Median filter</strong> sorts pixel intensities inside a local window and selects the middle value. Because extreme outliers are discarded, it removes impulse (salt-and-pepper) noise while preserving sharp step edges.</li>
-        <li><strong>Bilateral filter</strong> multiplies a spatial distance weight by a photometric intensity weight (Tomasi &amp; Manduchi, 1998). Pixels across a sharp edge have large intensity differences and receive near-zero weight, smoothing flat areas without blurring edges.</li>
-        <li><strong>Non-Local Means (NLM)</strong> searches beyond the immediate neighborhood to average image patches with similar local structure across the frame (Buades et al., 2005), preserving fine repeating textures better than local filters.</li>
-      </ul>
-
-      <h3>2.3 Smoothing vs. detail retention trade-off</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>Design choice</th>
-            <th>Effect on noise</th>
-            <th>Effect on edges &amp; texture</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Larger window / spatial &sigma;<sub>s</sub></td>
-            <td>Stronger suppression of low-frequency noise</td>
-            <td>Blurs fine details and thin lines</td>
-          </tr>
-          <tr>
-            <td>Smaller range &sigma;<sub>r</sub> (Bilateral)</td>
-            <td>Less smoothing across high-contrast boundaries</td>
-            <td>Preserves sharp edges; may leave noisy speckles</td>
-          </tr>
-          <tr>
-            <td>Patch similarity search (NLM)</td>
-            <td>Averages redundant patterns effectively</td>
-            <td>Retains textures at higher computation cost</td>
-          </tr>
-        </tbody>
-      </table>
-
-           <!-- 內建 SVG 技術分類圖表（完整版） -->
-      <div class="diagram-wrap">
-        <svg viewBox="0 0 820 310" xmlns="http://w3.org" role="img" aria-label="Taxonomy of traditional spatial denoising filters">
-          <rect width="820" height="310" rx="8" fill="#f8fafc"/>
-          
-          <!-- 連接線 -->
-          <path d="M410 66 L410 92 M215 92 L605 92 M215 92 L215 115 M605 92 L605 115" stroke="#94a3b8" stroke-width="2" fill="none"/>
-          <path d="M215 160 L215 182 M135 182 L295 182 M135 182 L135 202 M295 182 L295 202" stroke="#94a3b8" stroke-width="2" fill="none"/>
-          <path d="M605 160 L605 182 M455 182 L745 182 M455 182 L455 202 M605 182 L605 202 M745 182 L745 202" stroke="#94a3b8" stroke-width="2" fill="none"/>
-
-          <!-- 頂層主節點 -->
-          <rect x="240" y="22" width="340" height="44" rx="8" fill="#2563eb"/>
-          <text x="410" y="49" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle">Traditional Spatial Image Denoising</text>
-
-          <!-- 第二層分類 -->
-          <rect x="85" y="115" width="260" height="45" rx="7" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.5"/>
-          <text x="215" y="135" fill="#1e3a8a" font-family="sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle">Linear Spatial Filters</text>
-          <text x="215" y="151" fill="#3b82f6" font-family="sans-serif" font-size="11" text-anchor="middle">Fixed kernel weights · Blurs edges</text>
-
-          <rect x="445" y="115" width="320" height="45" rx="7" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.5"/>
-          <text x="605" y="135" fill="#1e3a8a" font-family="sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle">Non-Linear &amp; Adaptive Filters</text>
-          <text x="605" y="151" fill="#3b82f6" font-family="sans-serif" font-size="11" text-anchor="middle">Data-dependent weights · Preserves edges</text>
-
-          <!-- 第三層：5個具體濾波器方塊 -->
-          <rect x="70" y="202" width="130" height="38" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-          <text x="135" y="226" fill="#1e293b" font-family="sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle">Mean Filter</text>
-
-          <rect x="230" y="202" width="130" height="38" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-          <text x="295" y="226" fill="#1e293b" font-family="sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle">Gaussian Filter</text>
-
-          <rect x="390" y="202" width="130" height="38" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-          <text x="455" y="226" fill="#1e293b" font-family="sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle">Median Filter</text>
-
-          <rect x="540" y="202" width="130" height="38" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-          <text x="605" y="226" fill="#1e293b" font-family="sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle">Bilateral Filter</text>
-
-          <rect x="685" y="202" width="120" height="38" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-          <text x="745" y="226" fill="#1e293b" font-family="sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle">NLM Filter</text>
-
-          <!-- 底部說明文字 -->
-          <text x="215" y="266" fill="#64748b" font-family="sans-serif" font-size="11" text-anchor="middle">Best for: Additive Gaussian noise</text>
-          <text x="215" y="282" fill="#64748b" font-family="sans-serif" font-size="11" text-anchor="middle">Low computational complexity</text>
-
-          <text x="455" y="266" fill="#64748b" font-family="sans-serif" font-size="11" text-anchor="middle">Best for: Impulse</text>
-          <text x="455" y="282" fill="#64748b" font-family="sans-serif" font-size="11" text-anchor="middle">(salt-and-pepper) noise</text>
-
-          <text x="675" y="266" fill="#64748b" font-family="sans-serif" font-size="11" text-anchor="middle">Best for: Edge &amp; texture retention</text>
-          <text x="675" y="282" fill="#64748b" font-family="sans-serif" font-size="11" text-anchor="middle">Moderate to high computation</text>
-        </svg>
-        <div class="caption">
-          Figure 1. Taxonomy of traditional spatial image denoising filters diagram by [王鳳儀]; categories based on Gonzalez &amp; Woods, 2018, and Buades et al., 2005.
-        </div>
+      <div class="filter-group">
+        <h3>2.1 Linear Local Filters: Mean &amp; Gaussian</h3>
+        <p>Linear filters compute a weighted average of neighboring pixels using a fixed kernel. They are very fast, but because weights depend only on spatial distance, they smooth across edges indiscriminately (scikit-image Team, n.d.).</p>
+        <ul>
+          <li><strong>Mean Filter:</strong> Assigns equal weights to all pixels in a local window (e.g., 1/9 in a 3&times;3 window). It reduces basic Gaussian noise but causes heavy blurring.</li>
+          <li><strong>Gaussian Filter:</strong> Assigns weights based on a 2D Gaussian distribution, giving higher weight to pixels closer to the center. This creates smoother transitions than a mean filter, though edges still blur.</li>
+        </ul>
       </div>
-    </section>
 
-    <!-- 3. Comparison of Traditional Denoising Filters -->
-    <section>
-      <h2>3. Comparison of Traditional Denoising Filters</h2>
-      <p style="font-size: 0.85rem; color: var(--muted);">Sources for the table: see Section 6 (resources 1–5).</p>
-      <table>
-        <thead>
-          <tr>
-            <th>Filter</th>
-            <th>Type</th>
-            <th>Weighting basis</th>
-            <th>Best suited noise</th>
-            <th>Edge retention</th>
-            <th>Speed</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Mean</strong></td>
-            <td>Linear</td>
-            <td>Equal local weights</td>
-            <td>Mild Gaussian noise</td>
-            <td>Low (blurs edges)</td>
-            <td>Very fast</td>
-          </tr>
-          <tr>
-            <td><strong>Gaussian</strong></td>
-            <td>Linear</td>
-            <td>Spatial distance</td>
-            <td>Additive Gaussian noise</td>
-            <td>Low–Moderate</td>
-            <td>Fast</td>
-          </tr>
-          <tr>
-            <td><strong>Median</strong></td>
-            <td>Non-linear</td>
-            <td>Rank-order median</td>
-            <td>Impulse (salt-and-pepper)</td>
-            <td>High on step edges</td>
-            <td>Fast</td>
-          </tr>
-          <tr>
-            <td><strong>Bilateral</strong></td>
-            <td>Non-linear</td>
-            <td>Spatial + intensity diff.</td>
-            <td>Gaussian on edged images</td>
-            <td>High (sharp edges)</td>
-            <td>Moderate</td>
-          </tr>
-          <tr>
-            <td><strong>Non-Local Means</strong></td>
-            <td>Non-linear</td>
-            <td>Global patch similarity</td>
-            <td>Gaussian with textures</td>
-            <td>Very high (textures)</td>
-            <td>Slow</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
+      <div class="filter-group">
+        <h3>2.2 Non-Linear Order Filter: Median</h3>
+        <ul>
+          <li><strong>Median Filter:</strong> Instead of averaging, it sorts neighboring pixel values and picks the middle value (scikit-image Team, n.d.). This makes it highly effective against <strong>salt-and-pepper (impulse) noise</strong> without shifting sharp step edges, though fine textures may still be lost.</li>
+        </ul>
+      </div>
 
-    <!-- 4. Real-World Applications -->
-    <section>
-      <h2>4. Real-World Applications</h2>
-      <ol>
-        <li>
-          <strong>Smartphone Camera ISP Denoising Pipelines:</strong> Mobile image signal processors apply fast edge-aware bilateral filtering in hardware to suppress luminance and chroma noise in low-light photographs without smearing object contours before JPEG encoding (Source: resource 4 below).
-        </li>
-        <li>
-          <strong>Medical Ultrasound and X-Ray Preprocessing:</strong> Clinical imaging systems use median and adaptive bilateral filters to suppress speckle and quantum noise while keeping tissue and bone boundaries sharp enough for accurate diagnosis (Source: resources 1 and 5 below).
-        </li>
-      </ol>
-    </section>
+      <div class="filter-group">
+        <h3>2.3 Edge-Preserving &amp; Non-Local Filters: Bilateral &amp; NLM</h3>
+        <p>To prevent edge blurring, advanced classical methods incorporate pixel intensity or structural similarity when calculating weights:</p>
+        <ul>
+          <li><strong>Bilateral Filter:</strong> Combines spatial closeness with intensity similarity (Tomasi &amp; Manduchi, 1998). In flat regions, it acts like a Gaussian filter; near edges, pixels with very different brightness receive near-zero weight, keeping edges sharp.</li>
+          <li><strong>Non-Local Means (NLM):</strong> Compares entire local patches across a larger search window rather than single pixels (Buades et al., 2005; OpenCV Team, n.d.). By averaging similar patches anywhere in the search area, NLM preserves fine repetitive textures much better than bilateral filtering, though at a higher computational cost.</li>
+        </ul>
+      </div>
 
-    <!-- 5. Connections to Other Pages -->
-    <section>
-      <h2>5. Connections to Other Pages</h2>
-      <ul>
-        <li>
-          <a href="page1.html">Multimedia Noise and Degradation</a>: Identifies whether an image suffers from Gaussian, sensor, or impulse noise, which directly determines which spatial filter from this page is effective.
-        </li>
-        <li>
-          <a href="page3.html">AI-Based Image Restoration</a>: Shows how convolutional neural networks replace hand-crafted spatial kernels with learned priors when noise is severe or spatially complex.
-        </li>
-        <li>
-          <a href="page5.html">Video Denoising and Restoration</a>: Extends 2D spatial filtering into 3D spatio-temporal filtering across motion-aligned video frames.
-        </li>
-        <li>
-          <a href="page6.html">Restoration Quality and Applications</a>: Evaluates the smoothing-versus-detail trade-off using objective metrics such as PSNR and SSIM alongside human perceptual quality.
-        </li>
-      </ul>
-    </section>
-
-    <!-- 6. Annotated Resources -->
-    <section>
-      <h2>6. Annotated Resources</h2>
-      <ol class="res-list">
-        <li>
-          <strong>Gonzalez, R. C., Woods, R. E. — <em>Digital Image Processing</em> (4th ed.).</strong> Textbook, Pearson, 2018. ISBN 978-0-13-335672-4.
-          <span class="res-detail"><strong>Concept:</strong> Spatial domain filtering, convolution kernels, Gaussian smoothing, and order-statistic (median) filters (Chapter 3).</span>
-          <span class="res-detail"><strong>Why open:</strong> Authoritative textbook reference explaining the mathematical formulation of spatial filters and why linear smoothing blurs edges.</span>
-        </li>
-        <li>
-          <strong>Tomasi, C., Manduchi, R. — "Bilateral Filtering for Gray and Color Images."</strong> Conference paper, IEEE ICCV, 1998. DOI: <a href="https://doi.org" target="_blank" rel="noopener">10.1109/ICCV.1998.710815</a>
-          <span class="res-detail"><strong>Concept:</strong> Edge-preserving smoothing by combining domain (spatial) and range (intensity) Gaussian kernels.</span>
-          <span class="res-detail"><strong>Why open:</strong> Primary source introducing the bilateral filter, with clear visual comparisons against standard Gaussian blurring.</span>
-        </li>
-        <li>
-          <strong>Buades, A., Coll, B., Morel, J.-M. — "A Non-Local Algorithm for Image Denoising."</strong> Conference paper, IEEE CVPR, 2005. DOI: <a href="https://doi.org" target="_blank" rel="noopener">10.1109/CVPR.2005.38</a>
-          <span class="res-detail"><strong>Concept:</strong> Patch-based Non-Local Means (NLM) denoising exploiting self-similarity across the entire image.</span>
-
+      <figure>
+        <img src="traditional_denoising_comparison.png" alt="Visual comparison of Mean, Gaussian, Median, Bilateral, and Non-Local Means denoising filters" />
+        <figcaption>
