@@ -330,58 +330,58 @@
     <section class="card">
       <h2>6. Annotated Resources</h2>
 
-                 <div class="resource-item">
+            <div class="resource-item">
         <div class="resource-title">1. Tomasi, C., &amp; Manduchi, R. — "Bilateral Filtering for Gray and Color Images"</div>
         <div class="resource-meta">
-          ICCV 1998 &bull; DOI: 10.1109/ICCV.1998.710815 &bull;
-          <a href="https://ieeexplore.ieee.org/document/710815" target="_blank" rel="noopener">IEEE Xplore Link</a> |
-          <a href="https://www.cs.jhu.edu/~misha/ReadingSeminar/Papers/Tomasi98.pdf" target="_blank" rel="noopener">Full Paper PDF</a>
+          Conference Paper, IEEE International Conference on Computer Vision (ICCV), 1998 &bull; DOI: 10.1109/ICCV.1998.710815 &bull;
+          <a href="https://ieeexplore.ieee.org/document/710815" target="_blank" rel="noopener">IEEE Xplore Link</a>
         </div>
-        <div><strong>Concept supported:</strong> Combines spatial closeness and intensity similarity to smooth noise while preserving edges.</div>
+        <div><strong>Concept supported:</strong> Explains how the bilateral filter combines geometric closeness (spatial domain) and photometric similarity (intensity range) to smooth noise while preserving sharp edges.</div>
+        <div><strong>Why open:</strong> The foundational paper introducing bilateral filtering, featuring clear visual comparisons that show how it prevents edge blurring caused by linear filters.</div>
       </div>
-
-
 
       <div class="resource-item">
         <div class="resource-title">2. Buades, A., Coll, B., &amp; Morel, J.-M. — "A Non-Local Algorithm for Image Denoising"</div>
         <div class="resource-meta">
           Conference Paper, IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2005 &bull; DOI: 10.1109/CVPR.2005.38 &bull;
-          <a href="https://ieee.org" target="_blank" rel="noopener">IEEE Xplore Link</a>
+          <a href="https://ieeexplore.ieee.org/document/1467423/" target="_blank" rel="noopener">IEEE Xplore Link</a>
         </div>
         <div><strong>Concept supported:</strong> Introduces Non-Local Means (NLM), which averages pixels across the entire image based on patch self-similarity rather than local spatial proximity.</div>
         <div><strong>Why open:</strong> A landmark paper in classical denoising demonstrating how patch matching preserves fine repetitive textures far better than local smoothing filters.</div>
       </div>
 
-      <div class="resource-item">
+            <div class="resource-item">
         <div class="resource-title">3. OpenCV Team — "Image Denoising — OpenCV Tutorials"</div>
         <div class="resource-meta">
           Official Software Documentation, Continuous Release &bull;
-          <a href="https://opencv.org" target="_blank" rel="noopener">OpenCV Official Docs</a>
+          <a href="https://docs.opencv.org/5.0/py_tutorials/py_photo/py_non_local_means/py_non_local_means.html" target="_blank" rel="noopener">OpenCV Official Docs</a>
         </div>
         <div><strong>Concept supported:</strong> Practical implementation and parameter behavior (filter strength <em>h</em>, template window size, and search window size) for Non-Local Means denoising (<code>fastNlMeansDenoising</code>).</div>
         <div><strong>Why open:</strong> Offers clear before-and-after visual examples and parameter explanations that help learners connect mathematical formulas to real filtering results.</div>
       </div>
 
+
       <div class="resource-item">
         <div class="resource-title">4. scikit-image Development Team — "Module: filters — scikit-image Documentation"</div>
         <div class="resource-meta">
           Official Scientific Python Library Documentation, Continuous Release &bull;
-          <a href="https://scikit-image.org" target="_blank" rel="noopener">scikit-image Official API</a>
+          <a href="https://scikit-image.org/docs/stable/api/skimage.filters.html" target="_blank" rel="noopener">scikit-image Official API</a>
         </div>
         <div><strong>Concept supported:</strong> Mathematical definitions, kernel specifications, and boundary handling for spatial filters including Mean, Gaussian, and Median filters.</div>
         <div><strong>Why open:</strong> Provides standardized API references and clear notes on which noise types each spatial kernel is designed to handle.</div>
       </div>
 
+
       <div class="resource-item">
-        <div class="resource-title">5. Wittwer, M. (EPFL Biomedical Imaging Group) — "Simple image denoising — The Image Analysis Field Guide"</div>
+        <div class="resource-title">5. Wittwer, M. (EPFL Center for Imaging) — "Simple image denoising — The Image Analysis Field Guide"</div>
         <div class="resource-meta">
           Academic Interactive Tutorial, 2023 &bull;
-          <a href="https://epfl.ch" target="_blank" rel="noopener">EPFL Field Guide</a>
+          <a href="https://imaging.epfl.ch/field-guide/sections/image_denoising/notebooks/denoising_intro.html" target="_blank" rel="noopener">EPFL Field Guide</a>
         </div>
         <div><strong>Concept supported:</strong> The fundamental trade-off between noise smoothing and fine detail retention across Gaussian, Median, and Non-Local Means filters.</div>
         <div><strong>Why open:</strong> Uses visual demonstrations on sample images to intuitively show how changing filter parameters affects image sharpness and noise levels.</div>
       </div>
-    </section>
+
 
     <section class="card">
       <h2>7. Learning Reflection and Verification</h2>
