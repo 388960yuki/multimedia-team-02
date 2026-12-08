@@ -1,408 +1,355 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="format-detection" content="telephone=no" />
-  <title>AI-Based Image Restoration | Multimedia Denoising & Restoration</title>
-  <style>
-    :root {
-      --primary: #1d4ed8;
-      --primary-dark: #1e3a8a;
-      --primary-light: #eff6ff;
-      --accent: #2563eb;
-      --bg: #f8fafc;
-      --card-bg: #ffffff;
-      --text-main: #1e293b;
-      --text-muted: #475569;
-      --border: #e2e8f0;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Based Image Restoration | Group 02</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --secondary: #2563eb;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  nav {
+    background: var(--primary);
+    padding: 1rem 5%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  nav .brand { color: #fff; font-weight: 700; font-size: 1.1rem; text-decoration: none; }
+  nav .links { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+  nav .links a { color: #e2e8f0; text-decoration: none; font-size: 0.9rem; padding: 0.3rem 0.6rem; border-radius: 4px; }
+  nav .links a:hover, nav .links a.active { background: var(--secondary); color: #fff; }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    color: #fff;
+    padding: 4rem 5%;
+    text-align: center;
+  }
+  header h1 { font-size: 2.2rem; margin-bottom: 0.8rem; }
+  header p { font-size: 1.05rem; opacity: 0.9; max-width: 700px; margin: 0 auto; }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text-main);
-      line-height: 1.68;
-    }
+  main { max-width: 1100px; margin: 2.5rem auto; padding: 0 5%; }
+  section { margin-bottom: 3rem; }
+  h2 { font-size: 1.5rem; color: var(--primary); margin-bottom: 1rem; border-left: 4px solid var(--secondary); padding-left: 0.8rem; }
+  h3 { font-size: 1.15rem; color: var(--text); margin: 1.2rem 0 0.5rem; }
+  p { margin-bottom: 0.8rem; }
+  a { color: var(--secondary); }
+  a:hover { color: var(--primary); }
 
-    nav {
-      background-color: #0f172a;
-      padding: 0.85rem 1.5rem;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-    }
+  .info-box {
+    background: var(--card-bg);
+    padding: 1.8rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+  }
+  .info-box ol, .info-box ul { margin-left: 1.5rem; margin-top: 0.8rem; }
+  .info-box li { margin-bottom: 0.8rem; }
+  .info-box > :last-child { margin-bottom: 0; }
 
-    .nav-container {
-      max-width: 1050px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
+  .meta { color: var(--muted); font-size: 0.95rem; }
 
-    .nav-brand { color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none; }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .nav-links a {
-      color: #cbd5e1;
-      text-decoration: none;
-      font-size: 0.88rem;
-      padding: 0.35rem 0.65rem;
-      border-radius: 6px;
-      transition: all 0.2s;
-    }
-    .nav-links a:hover { background-color: rgba(255,255,255,0.1); color: #ffffff; }
-    .nav-links a.active { background-color: var(--accent); color: #ffffff; font-weight: 600; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin: 1rem 0;
+  }
+  th, td { padding: 0.9rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); font-size: 0.93rem; }
+  th { background: #f1f5f9; color: var(--primary); font-weight: 600; }
+  .table-wrap { overflow-x: auto; }
 
-    header.hero {
-      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #2563eb 100%);
-      color: #ffffff;
-      padding: 3rem 1.5rem;
-      text-align: center;
-      margin-bottom: 2rem;
-    }
-    header.hero h1 { font-size: 2.1rem; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
-    header.hero .subtitle { font-size: 1.05rem; color: #dbeafe; margin-bottom: 0.75rem; }
-    header.hero .author-badge {
-      display: inline-block;
-      background-color: rgba(255, 255, 255, 0.16);
-      padding: 0.35rem 1rem;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      color: #ffffff;
-    }
+  figure { margin: 1.5rem 0; text-align: center; background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.2rem; }
+  figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.5rem; }
+  svg { max-width: 100%; height: auto; }
 
-    main { max-width: 960px; margin: 0 auto 4rem auto; padding: 0 1.25rem; }
+  .box { background: var(--card-bg); border: 1px solid var(--border); border-left: 4px solid var(--secondary); border-radius: 8px; padding: 1.2rem 1.5rem; }
+  .formula { text-align: center; font-size: 1.3rem; font-weight: 600; color: var(--primary); margin: 1rem 0; }
 
-    section.card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.75rem 2rem;
-      margin-bottom: 1.75rem;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-    }
+  hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0 1rem; }
 
-    h2 {
-      color: var(--primary-dark);
-      font-size: 1.35rem;
-      margin-bottom: 1rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 2px solid var(--primary-light);
-    }
-
-    h3 { color: #0f172a; font-size: 1.1rem; margin: 1.25rem 0 0.5rem 0; }
-    p { margin-bottom: 0.9rem; }
-    ul { margin-left: 1.4rem; margin-bottom: 1rem; }
-    li { margin-bottom: 0.55rem; }
-
-    .filter-group {
-      background-color: #f8fafc;
-      border-left: 4px solid var(--primary);
-      padding: 1rem 1.25rem;
-      border-radius: 0 8px 8px 0;
-      margin-bottom: 1rem;
-    }
-    .filter-group h3 { margin-top: 0; color: var(--primary-dark); }
-
-    figure {
-      margin: 1.25rem 0 0.5rem 0;
-      text-align: center;
-      background: #f8fafc;
-      padding: 1rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-    figure img { max-width: 100%; height: auto; border-radius: 6px; }
-    figcaption { margin-top: 0.75rem; font-size: 0.9rem; color: var(--text-muted); }
-
-    .table-wrapper { overflow-x: auto; margin-top: 0.75rem; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
-    th, td { padding: 0.75rem 0.9rem; text-align: left; border-bottom: 1px solid var(--border); }
-    th { background-color: var(--primary); color: #ffffff; font-weight: 600; }
-    tr:nth-child(even) { background-color: #f8fafc; }
-
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    .resource-item {
-      padding: 0.9rem 1rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      margin-bottom: 0.85rem;
-      background-color: #fcfdfe;
-    }
-    .resource-title { font-weight: 700; color: #0f172a; margin-bottom: 0.25rem; }
-    .resource-meta { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.4rem; }
-
-    .reflection-box {
-      background-color: var(--primary-light);
-      border: 1px solid #bfdbfe;
-      border-radius: 10px;
-      padding: 1.25rem 1.5rem;
-    }
-
-    .ai-box {
-      background-color: #f1f5f9;
-      border-left: 4px solid #64748b;
-      padding: 1rem 1.25rem;
-      border-radius: 0 8px 8px 0;
-      font-size: 0.93rem;
-      color: var(--text-muted);
-    }
-
-    footer {
-      text-align: center;
-      padding: 1.5rem;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border);
-      background: #ffffff;
-    }
-
-    @media (max-width: 640px) {
-      section.card { padding: 1.25rem; }
-      header.hero h1 { font-size: 1.65rem; }
-    }
-  </style>
+  footer {
+    text-align: center;
+    padding: 2rem;
+    background: #e2e8f0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 3rem;
+  }
+</style>
 </head>
 <body>
 
-  <nav>
-    <div class="nav-container">
-      <a href="index.html" class="nav-brand">Multimedia Denoising Hub</a>
-      <div class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="page1.html">1. Noise</a>
-        <a href="page2.html">2. Traditional</a>
-        <a href="page3.html" class="active">3. AI Restoration</a>
-        <a href="page4.html">4. Audio</a>
-        <a href="page5.html">5. Video</a>
-        <a href="page6.html">6. Evaluation</a>
-        <a href="resources.html">Resource Library</a>
-      </div>
-    </div>
-  </nav>
+<nav>
+  <a href="index.html" class="brand">Multimedia Team 02</a>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="page1.html">1. Noise</a>
+    <a href="page2.html">2. Traditional</a>
+    <a href="page3.html" class="active">3. AI Restoration</a>
+    <a href="page4.html">4. Audio</a>
+    <a href="1140328video-denoising.html">5. Video</a>
+    <a href="page6.html">6. Evaluation</a>
+    <a href="resources.html">Resource Library</a>
+  </div>
+</nav>
 
-  <header class="hero">
-    <div class="subtitle">Topic 2: Multimedia Denoising and Restoration — Section 3</div>
-    <h1>AI-Based Image Restoration</h1>
-    <div class="author-badge">Author: 李冠緯 (1140318) &bull; Section Owner: AI-Based Image Restoration</div>
-  </header>
+<header>
+  <h1>AI-Based Image Restoration</h1>
+  <p>Topic 2: Multimedia Denoising and Restoration · Section 3</p>
+  <p style="margin-top:0.6rem; font-size:0.95rem;">
+    Author: 李冠緯 (1140318) · Section owner: AI-Based Image Restoration · Group 2
+  </p>
+</header>
 
-  <main>
-    <section class="card">
-      <h2>1. Overview</h2>
-      <p>
-        AI-Based Image Restoration uses deep learning models—such as convolutional neural networks (CNNs) and pretrained denoisers—to reconstruct clean, sharp images from degraded inputs. Unlike traditional methods that rely on hand-crafted rules or local pixel smoothing, AI approaches benefit from <strong>learned priors</strong>.
-      </p>
-      <p>
-        By training on large collections of paired or high-quality images, a network learns the statistical patterns of natural edges, textures, and structures, using those learned priors during inference to restore damaged regions without overly blurring fine details.
-      </p>
-    </section>
+<main>
 
-    <section class="card">
-      <h2>2. Core Ideas: Three Restoration Tasks</h2>
-      <p>Within multimedia restoration, three common tasks address distinct types of degradation and reconstruction goals:</p>
+<section>
+<h2>1. Overview</h2>
+<div class="info-box">
+<p>
+  AI-Based Image Restoration uses deep learning models—such as convolutional neural networks (CNNs) and
+  pretrained denoisers—to reconstruct clean, sharp images from degraded inputs. Unlike traditional methods
+  that rely on hand-crafted rules or local pixel smoothing, AI approaches benefit from <strong>learned priors</strong>.
+</p>
+<p>
+  By training on large collections of paired or high-quality images, a network learns the statistical patterns
+  of natural edges, textures, and structures, using those learned priors during inference to restore damaged
+  regions without overly blurring fine details.
+</p>
+</div>
+</section>
 
-      <div class="filter-group">
-        <h3>2.1 Image Denoising</h3>
-        <p>Removes random sensor or transmission noise (such as Gaussian noise) while preserving underlying structures and surface textures.</p>
-      </div>
+<section>
+<h2>2. Core Ideas</h2>
+<p>Within multimedia restoration, three common tasks address distinct types of degradation and reconstruction goals.</p>
 
-      <div class="filter-group">
-        <h3>2.2 Image Deblurring</h3>
-        <p>Reverses spatial blur caused by camera shake, object motion, or defocus, either by estimating the blur kernel or by learning a direct mapping from blurred to sharp images.</p>
-      </div>
+<h3>2.1 Image Denoising</h3>
+<p>
+  Removes random sensor or transmission noise (such as Gaussian noise) while preserving underlying structures
+  and surface textures.
+</p>
 
-      <div class="filter-group">
-        <h3>2.3 Super-Resolution (SR)</h3>
-        <p>Upscales low-resolution images to higher resolutions. Because high-frequency details are lost during downsampling, the model must infer and synthesize plausible fine textures based on learned visual priors rather than relying solely on pixel interpolation.</p>
-      </div>
+<h3>2.2 Image Deblurring</h3>
+<p>
+  Reverses spatial blur caused by camera shake, object motion, or defocus, either by estimating the blur kernel
+  or by learning a direct mapping from blurred to sharp images.
+</p>
 
-      <p>
-        In a typical pipeline, degraded inputs pass through feature-extraction layers that capture multi-scale spatial cues, followed by residual learning or prior-guided reconstruction modules.
-      </p>
+<h3>2.3 Super-Resolution (SR)</h3>
+<p>
+  Upscales low-resolution images to higher resolutions. Because high-frequency details are lost during
+  downsampling, the model must infer and synthesize plausible fine textures based on learned visual priors
+  rather than relying solely on pixel interpolation.
+</p>
 
-      <figure>
-        <img src="images/ai-restoration-pipeline.jpg" alt="AI-based image restoration pipeline: degraded input, multi-scale feature extraction, restoration network with learned priors, residual addition, restored output" />
-        <figcaption>
-          <strong>Figure 3.1:</strong> End-to-end AI-based image restoration pipeline using learned priors and deep residual learning. The network maps a degraded input <em>y</em> to a clean output <em>x̂</em> = <em>f</em><sub>θ</sub>(<em>y</em>). Diagram concept by 李冠緯; image generated with an AI tool (see Section 8). Concepts based on Zhang et al. (2017) and Dong et al. (2016).
-        </figcaption>
-      </figure>
-    </section>
+<h3>2.4 Restoration pipeline</h3>
+<p>
+  In a typical pipeline, degraded inputs pass through feature-extraction layers that capture multi-scale
+  spatial cues, followed by residual learning or prior-guided reconstruction modules.
+</p>
+<p class="formula">x̂ = f<sub>θ</sub>(y)</p>
 
-    <section class="card">
-      <h2>3. Comparison: Traditional vs. AI-Based Restoration</h2>
-      <p style="font-size: 0.9rem; color: var(--text-muted);">
-        Sources for the table: Zhang et al. (2017) and Wang et al. (2021) (see Section 6); classical methods are described in <a href="page2.html">Section 2</a>.
-      </p>
-      <div class="table-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th>Comparison Dimension</th>
-              <th>Traditional Image Denoising</th>
-              <th>AI-Based Image Restoration</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Source of Priors</strong></td>
-              <td>Hand-crafted mathematical or geometric assumptions (e.g., local smoothness, non-local self-similarity)</td>
-              <td>Feature patterns automatically learned from large image datasets (<strong>learned priors</strong>)</td>
-            </tr>
-            <tr>
-              <td><strong>Task Scope</strong></td>
-              <td>Usually designed for a single known degradation (such as a specific noise type)</td>
-              <td>Shared architectures can address denoising, deblurring, and super-resolution</td>
-            </tr>
-            <tr>
-              <td><strong>Detail &amp; Texture Preservation</strong></td>
-              <td>Heavy noise often leads to over-smoothing or loss of fine texture</td>
-              <td>Better preserves complex edges and natural textures, though SR tasks risk hallucinating artifacts</td>
-            </tr>
-            <tr>
-              <td><strong>Computational Requirements</strong></td>
-              <td>Most spatial filters are lightweight and require no training phase</td>
-              <td>Requires offline training and typically relies on GPU acceleration for fast inference</td>
-            </tr>
-            <tr>
-              <td><strong>Generalization to Complex Scenes</strong></td>
-              <td>Parameters are interpretable, but performance drops under mixed real-world degradations</td>
-              <td>Handles complex, real-world degradations well when trained on diverse degradation data</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+<figure>
+  <img src="images/ai-restoration-pipeline.jpg" alt="AI-based image restoration pipeline: degraded input, multi-scale feature extraction, restoration network with learned priors, residual addition, restored output" style="max-width:100%; height:auto;">
+  <figcaption>Figure 3.1. End-to-end AI-based image restoration pipeline using learned priors and deep residual learning. The network maps a degraded input <em>y</em> to a clean output <em>x̂</em> = <em>f</em><sub>θ</sub>(<em>y</em>). Diagram concept by 李冠緯; image generated with an AI tool (see AI and Source Use). Concepts based on Zhang et al., 2017, and Dong et al., 2016.</figcaption>
+</figure>
+</section>
 
-    <section class="card">
-      <h2>4. Real-World Applications</h2>
-      <ul>
-        <li>
-          <strong>Low-Light and Nighttime Photography Denoising:</strong> In smartphone and digital camera photography, shooting in low-light environments increases sensor gain and introduces noticeable noise that degrades visual clarity. AI-based denoisers—such as CNN architectures and pretrained denoising models—suppress random noise while preserving fine edges and textures better than simple spatial averaging. In practical camera pipelines, denoising helps retain facial details, signage, and scene structure under dim lighting without turning the image into an overly smoothed or blotchy result (Chen et al., 2018).
-        </li>
-        <li>
-          <strong>Archival Media Restoration and Resolution Enhancement:</strong> Historical footage, scanned photographs, and legacy video archives often suffer from combined degradations such as film grain, motion or focus blur, and low spatial resolution. AI-based image restoration—spanning denoising, deblurring, and super-resolution guided by learned priors—helps recover legibility and structural detail so archival collections can be preserved and viewed on modern high-resolution displays. When applying super-resolution in particular, practitioners must treat reconstructed fine details carefully and verify authenticity rather than assuming every high-frequency detail matches the original scene (Wang et al., 2021).
-        </li>
-      </ul>
-    </section>
+<section>
+<h2>3. Comparison: Traditional vs. AI-Based Restoration</h2>
+<p><em>Sources for the table: Zhang et al., 2017, and Wang et al., 2021 (see Section 6, resources 1 and 5); classical methods are described in <a href="page2.html">Section 2</a>.</em></p>
+<div class="table-wrap">
+<table>
+  <tr><th>Comparison Dimension</th><th>Traditional Image Denoising</th><th>AI-Based Image Restoration</th></tr>
+  <tr><td><strong>Source of Priors</strong></td><td>Hand-crafted mathematical or geometric assumptions (e.g., local smoothness, non-local self-similarity)</td><td>Feature patterns automatically learned from large image datasets (<strong>learned priors</strong>)</td></tr>
+  <tr><td><strong>Task Scope</strong></td><td>Usually designed for a single known degradation (such as a specific noise type)</td><td>Shared architectures can address denoising, deblurring, and super-resolution</td></tr>
+  <tr><td><strong>Detail &amp; Texture Preservation</strong></td><td>Heavy noise often leads to over-smoothing or loss of fine texture</td><td>Better preserves complex edges and natural textures, though SR tasks risk hallucinating artifacts</td></tr>
+  <tr><td><strong>Computational Requirements</strong></td><td>Most spatial filters are lightweight and require no training phase</td><td>Requires offline training and typically relies on GPU acceleration for fast inference</td></tr>
+  <tr><td><strong>Generalization to Complex Scenes</strong></td><td>Parameters are interpretable, but performance drops under mixed real-world degradations</td><td>Handles complex, real-world degradations well when trained on diverse degradation data</td></tr>
+</table>
+</div>
+</section>
 
-    <section class="card">
-      <h2>5. Connections to Other Pages</h2>
-      <ul>
-        <li>
-          <a href="page1.html"><strong>Section 1 — Multimedia Noise and Degradation:</strong></a> The degradations that AI models are trained to remove—Gaussian and sensor noise, blur, and compression artifacts—are defined in Section 1. Knowing which degradation is present determines which restoration task (denoising, deblurring, or super-resolution) a model must perform.
-        </li>
-        <li>
-          <a href="page2.html"><strong>Section 2 — Traditional Image Denoising:</strong></a> AI methods are easiest to understand by contrast with hand-designed filters: a median or bilateral filter applies a fixed rule, while a CNN learns its rule from data. Section 2 explains the classical filters that appear in the comparison table above.
-        </li>
-        <li>
-          <a href="page6.html"><strong>Section 6 — Restoration Quality and Applications:</strong></a> Because AI models can synthesize plausible but non-existent detail, metrics such as PSNR and SSIM may not tell the whole story. Section 6 explains how restoration quality is measured and where those metrics fall short.
-        </li>
-      </ul>
-    </section>
+<section>
+<h2>4. Real-World Applications</h2>
+<div class="info-box">
+<ol>
+  <li><strong>Low-Light and Nighttime Photography Denoising</strong>: In smartphone and digital camera photography,
+    shooting in low-light environments increases sensor gain and introduces noticeable noise that degrades visual
+    clarity. AI-based denoisers—such as CNN architectures and pretrained denoising models—suppress random noise
+    while preserving fine edges and textures better than simple spatial averaging. In practical camera pipelines,
+    denoising helps retain facial details, signage, and scene structure under dim lighting without turning the
+    image into an overly smoothed or blotchy result (Chen et al., 2018). Source: resource 6 below.</li>
+  <li><strong>Archival Media Restoration and Resolution Enhancement</strong>: Historical footage, scanned photographs,
+    and legacy video archives often suffer from combined degradations such as film grain, motion or focus blur, and
+    low spatial resolution. AI-based image restoration—spanning denoising, deblurring, and super-resolution guided by
+    learned priors—helps recover legibility and structural detail so archival collections can be preserved and viewed
+    on modern high-resolution displays. When applying super-resolution in particular, practitioners must treat
+    reconstructed fine details carefully and verify authenticity rather than assuming every high-frequency detail
+    matches the original scene (Wang et al., 2021). Source: resource 5 below.</li>
+</ol>
+</div>
+</section>
 
-    <section class="card">
-      <h2>6. Annotated Resources</h2>
+<section>
+<h2>5. Connections to Other Pages</h2>
+<div class="info-box">
+<p>
+  <a href="page1.html">Multimedia Noise and Degradation</a>:
+  The degradations that AI models are trained to remove—Gaussian and sensor noise, blur, and compression
+  artifacts—are defined on that page. Knowing which degradation is present determines which restoration task
+  (denoising, deblurring, or super-resolution) a model must perform.
+</p>
+<p>
+  <a href="page2.html">Traditional Image Denoising</a>:
+  AI methods are easiest to understand by contrast with hand-designed filters: a median or bilateral filter
+  applies a fixed rule, while a CNN learns its rule from data. That page explains the classical filters that
+  appear in the comparison table above.
+</p>
+<p>
+  <a href="page6.html">Restoration Quality and Applications</a>:
+  Because AI models can synthesize plausible but non-existent detail, metrics such as PSNR and SSIM may not tell
+  the whole story. That page explains how restoration quality is measured and where those metrics fall short.
+</p>
+</div>
+</section>
 
-      <div class="resource-item">
-        <div class="resource-title">1. Zhang, K., Zuo, W., Chen, Y., Meng, D., &amp; Zhang, L. — "Beyond a Gaussian Denoiser: Residual Learning of Deep CNN for Image Denoising"</div>
-        <div class="resource-meta">
-          Journal Article, IEEE Transactions on Image Processing, 2017 (arXiv preprint: 2016) &bull; DOI: 10.1109/TIP.2017.2662206 &bull;
-          <a href="https://arxiv.org/abs/1608.03981" target="_blank" rel="noopener">arXiv Link</a>
-        </div>
-        <div><strong>Concept supported:</strong> CNN-based image denoising, residual learning, and learned noise priors.</div>
-        <div><strong>Why open:</strong> As a foundational work on deep learning image denoising, it helps learners see why predicting the noise residual—rather than directly outputting a clean image—stabilizes training and preserves detail, making it a strong starting point for comparing against traditional filtering methods.</div>
-      </div>
+<section>
+<h2>6. Annotated Resources</h2>
+<div class="info-box">
+<ol>
+  <li>
+    <strong>Zhang, K., Zuo, W., Chen, Y., Meng, D., Zhang, L. — "Beyond a Gaussian Denoiser: Residual Learning of Deep CNN for Image Denoising."</strong>
+    Journal paper, IEEE Transactions on Image Processing, 2017 (arXiv preprint: 2016).
+    DOI: <a href="https://doi.org/10.1109/TIP.2017.2662206">10.1109/TIP.2017.2662206</a> ·
+    <a href="https://arxiv.org/abs/1608.03981">arXiv:1608.03981</a><br>
+    Concept: CNN-based image denoising, residual learning, and learned noise priors.
+    Why open: as a foundational work on deep learning image denoising, it helps learners see why predicting the
+    noise residual—rather than directly outputting a clean image—stabilizes training and preserves detail, making
+    it a strong starting point for comparing against traditional filtering methods.
+  </li>
+  <li>
+    <strong>Dong, C., Loy, C. C., He, K., Tang, X. — "Image Super-Resolution Using Deep Convolutional Networks."</strong>
+    Journal paper, IEEE Transactions on Pattern Analysis and Machine Intelligence, 2016 (arXiv preprint: 2015).
+    DOI: <a href="https://doi.org/10.1109/TPAMI.2015.2439281">10.1109/TPAMI.2015.2439281</a> ·
+    <a href="https://arxiv.org/abs/1501.00092">arXiv:1501.00092</a><br>
+    Concept: image super-resolution, end-to-end CNN feature extraction and reconstruction, and differences from
+    classical interpolation upscaling.
+    Why open: an early landmark paper applying CNNs to single-image super-resolution, helping learners understand
+    how neural networks learn low-to-high resolution mapping instead of relying solely on standard pixel interpolation.
+  </li>
+  <li>
+    <strong>XPixelGroup — "BasicSR: Open Source Image and Video Restoration Toolbox."</strong>
+    Official open-source repository and documentation, actively maintained.
+    <a href="https://github.com/XPixelGroup/BasicSR">github.com/XPixelGroup/BasicSR</a><br>
+    Concept: image restoration pipelines, pretrained models, and practical workflows across restoration tasks
+    (denoising, deblurring, and super-resolution).
+    Why open: reviewing an organized restoration toolbox and its documentation gives students concrete intuition
+    about real pipelines, input/output formats, and common network architectures beyond mathematical formulations alone.
+  </li>
+  <li>
+    <strong>PyTorch Documentation Team — "PyTorch Official Tutorials."</strong>
+    Official technical tutorial documentation, actively updated.
+    <a href="https://pytorch.org/tutorials/">pytorch.org/tutorials</a><br>
+    Concept: convolutional layers, training versus inference modes, and how learned priors emerge from data-driven
+    parameter optimization.
+    Why open: for readers less familiar with deep learning mechanics, official tutorials provide a clear bridge
+    explaining how models acquire visual features from training data.
+  </li>
+  <li>
+    <strong>Wang, X., Xie, L., Dong, C., Shan, Y. — "Real-ESRGAN: Training Real-World Blind Super-Resolution with Pure Synthetic Data."</strong>
+    Workshop paper, IEEE/CVF ICCV Workshops (ICCVW), 2021.
+    <a href="https://arxiv.org/abs/2107.10833">arXiv:2107.10833</a> ·
+    <a href="https://github.com/xinntao/Real-ESRGAN">Official GitHub repository</a><br>
+    Concept: blind restoration under mixed real-world degradations (noise, blur, compression, downsampling) and
+    archival/real-world media enhancement (application).
+    Why open: it shows how training on synthetic multi-degradation pipelines bridges the gap between clean benchmarks
+    and messy real-world images, while illustrating the trade-off between sharp textures and hallucinated detail.
+  </li>
+  <li>
+    <strong>Chen, C., Chen, Q., Xu, J., Koltun, V. — "Learning to See in the Dark."</strong>
+    Conference paper, IEEE/CVF CVPR, 2018.
+    <a href="https://arxiv.org/abs/1805.01934">arXiv:1805.01934</a> ·
+    <a href="https://cchen156.github.io/SID.html">Project page</a><br>
+    Concept: end-to-end CNN processing of raw low-light sensor data, and the See-in-the-Dark (SID) dataset of
+    short-exposure images paired with long-exposure references (application).
+    Why open: it shows how paired training data (dark, noisy input vs. long-exposure reference) lets a network learn
+    low-light restoration that a traditional processing pipeline handles poorly.
+  </li>
+</ol>
+</div>
+</section>
 
-      <div class="resource-item">
-        <div class="resource-title">2. Dong, C., Loy, C. C., He, K., &amp; Tang, X. — "Image Super-Resolution Using Deep Convolutional Networks"</div>
-        <div class="resource-meta">
-          Journal Article, IEEE Transactions on Pattern Analysis and Machine Intelligence, 2016 (arXiv preprint: 2015) &bull; DOI: 10.1109/TPAMI.2015.2439281 &bull;
-          <a href="https://arxiv.org/abs/1501.00092" target="_blank" rel="noopener">arXiv Link</a>
-        </div>
-        <div><strong>Concept supported:</strong> Image super-resolution, end-to-end CNN feature extraction and reconstruction, and differences from classical interpolation upscaling.</div>
-        <div><strong>Why open:</strong> It is an early landmark paper applying CNNs to single-image super-resolution, helping learners understand how neural networks learn low-to-high resolution mapping instead of relying solely on standard pixel interpolation.</div>
-      </div>
+<section>
+<h2>7. Learning Reflection and Verification</h2>
+<div class="box">
+  <p><strong>Key learning points:</strong> Through exploring AI-based image restoration, I gained a fundamental
+  understanding of how deep neural networks transition image processing from hand-crafted mathematical heuristics
+  to data-driven, end-to-end learning. The most critical takeaway is the concept of "learned priors"—how networks
+  trained on massive datasets can implicitly learn the natural statistical structure of clean images to restore
+  lost details such as high-frequency textures in super-resolution or sharp edges in deblurring.</p>
+  <p><strong>A limitation / misconception:</strong> A common misconception I unlearned was viewing AI restoration as
+  a magical pixel recovery tool. In truth, especially in tasks like single-image super-resolution (SR), the model
+  often synthesizes plausible fine textures rather than retrieving exact original high-frequency details. This
+  introduces a practical trade-off: deep models can hallucinate realistic-looking artifacts or over-smooth complex
+  non-Gaussian noise if the training distribution differs from the real-world degradation.</p>
+  <p><strong>A verified claim:</strong> "Predicting the noise residual instead of the whole clean image helps deep
+  denoising networks train well." Checked in Zhang et al. (2017, resource 1), whose abstract states that residual
+  learning and batch normalization are used to speed up training and boost denoising performance.</p>
+</div>
+</section>
 
-      <div class="resource-item">
-        <div class="resource-title">3. XPixelGroup — "BasicSR: Open Source Image and Video Restoration Toolbox"</div>
-        <div class="resource-meta">
-          Official Open-Source Repository and Documentation, Actively Maintained &bull;
-          <a href="https://github.com/XPixelGroup/BasicSR" target="_blank" rel="noopener">GitHub Repository</a>
-        </div>
-        <div><strong>Concept supported:</strong> Image restoration pipelines, pretrained models, and practical workflows across restoration tasks (denoising, deblurring, and super-resolution).</div>
-        <div><strong>Why open:</strong> Reviewing an organized restoration toolbox and its documentation gives students concrete intuition about real pipelines, input/output formats, and common network architectures beyond mathematical formulations alone.</div>
-      </div>
+<section>
+<h2>AI and Source Use</h2>
+<div class="info-box">
+<p>
+  <strong>Author:</strong> 李冠緯 / 1140318 · <strong>Section:</strong> Topic 2, Section 3 — AI-Based Image Restoration
+  (Denoising, Deblurring, and Super-Resolution)
+</p>
+<p>
+  <strong>Contribution:</strong> Author of the core explanation, structured comparison table, contextual internal
+  links, application case studies, and pipeline diagram concept.
+</p>
+<p>
+  <strong>AI assistance &amp; reference disclosure:</strong> AI tools (Large Language Model) were used during the
+  drafting phase to help structure the text in educational English terminology, format the comparison table, and
+  generate the image for Figure 3.1 (AI-Based Image Restoration Pipeline). All technical explanations, academic
+  references (Zhang et al., 2017; Dong et al., 2016; Chen et al., 2018; Wang et al., 2021), and conceptual
+  connections were cross-checked against the cited academic literature to ensure accurate terminology and avoid
+  misinformation.
+</p>
+</div>
+</section>
 
-      <div class="resource-item">
-        <div class="resource-title">4. PyTorch Documentation Team — "PyTorch Official Tutorials"</div>
-        <div class="resource-meta">
-          Official Technical Tutorial Documentation, Actively Updated &bull;
-          <a href="https://pytorch.org/tutorials/" target="_blank" rel="noopener">PyTorch Tutorials</a>
-        </div>
-        <div><strong>Concept supported:</strong> Convolutional layers, training versus inference modes, and how learned priors emerge from data-driven parameter optimization.</div>
-        <div><strong>Why open:</strong> For readers less familiar with deep learning mechanics, official tutorials provide a clear bridge explaining how models acquire visual features from training data.</div>
-      </div>
+</main>
 
-      <div class="resource-item">
-        <div class="resource-title">5. Wang, X., Xie, L., Dong, C., &amp; Shan, Y. — "Real-ESRGAN: Training Real-World Blind Super-Resolution with Pure Synthetic Data"</div>
-        <div class="resource-meta">
-          Workshop Paper, IEEE/CVF ICCV Workshops (ICCVW), 2021 &bull;
-          <a href="https://arxiv.org/abs/2107.10833" target="_blank" rel="noopener">arXiv Link</a> &bull;
-          <a href="https://github.com/xinntao/Real-ESRGAN" target="_blank" rel="noopener">Official GitHub</a>
-        </div>
-        <div><strong>Concept supported:</strong> Blind restoration under mixed real-world degradations (noise, blur, compression, downsampling) and archival/real-world media enhancement.</div>
-        <div><strong>Why open:</strong> It shows how training on synthetic multi-degradation pipelines bridges the gap between clean benchmarks and messy real-world images, while illustrating the trade-off between sharp textures and hallucinated detail.</div>
-      </div>
-
-      <div class="resource-item">
-        <div class="resource-title">6. Chen, C., Chen, Q., Xu, J., &amp; Koltun, V. — "Learning to See in the Dark"</div>
-        <div class="resource-meta">
-          Conference Paper, IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2018 &bull;
-          <a href="https://arxiv.org/abs/1805.01934" target="_blank" rel="noopener">arXiv Link</a> &bull;
-          <a href="https://cchen156.github.io/SID.html" target="_blank" rel="noopener">Project Page</a>
-        </div>
-        <div><strong>Concept supported:</strong> End-to-end CNN processing of raw low-light sensor data, and the See-in-the-Dark (SID) dataset of short-exposure images paired with long-exposure references.</div>
-        <div><strong>Why open:</strong> It shows how paired training data (dark, noisy input vs. long-exposure reference) lets a network learn low-light restoration that a traditional processing pipeline handles poorly.</div>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>7. Learning Reflection and Verification</h2>
-      <div class="reflection-box">
-        <p>
-          <strong>Key Learning Points:</strong> Through exploring AI-based image restoration, I gained a fundamental understanding of how deep neural networks transition image processing from hand-crafted mathematical heuristics to data-driven, end-to-end learning. The most critical takeaway is the concept of "learned priors"—how networks trained on massive datasets can implicitly learn the natural statistical structure of clean images to restore lost details such as high-frequency textures in super-resolution or sharp edges in deblurring.
-        </p>
-        <p>
-          <strong>Limitation / Misconception:</strong> A common misconception I unlearned was viewing AI restoration as a magical pixel recovery tool. In truth, especially in tasks like single-image super-resolution (SR), the model often synthesizes plausible fine textures rather than retrieving exact original high-frequency details. This introduces a practical trade-off: deep models can hallucinate realistic-looking artifacts or over-smooth complex non-Gaussian noise if the training distribution differs from the real-world degradation.
-        </p>
-        <p style="margin-bottom: 0;">
-          <strong>Verified Claim:</strong> "Predicting the noise residual instead of the whole clean image helps deep denoising networks train well." Verified in Zhang et al. (2017), whose abstract states that residual learning and batch normalization are used to speed up training and boost denoising performance.
-        </p>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>8. AI and Source Use</h2>
-      <div class="ai-box">
-        <p><strong>Author:</strong> 李冠緯 / 1140318 &bull; <strong>Section:</strong> Topic 2, Section 3 — AI-Based Image Restoration (Denoising, Deblurring, and Super-Resolution)</p>
-        <p><strong>Contribution:</strong> Author of the core explanation, structured comparison table, contextual internal links, application case studies, and pipeline diagram concept.</p>
-        <p style="margin-bottom: 0;"><strong>AI Assistance &amp; Reference Disclosure:</strong> AI tools (Large Language Model) were used during the drafting phase to help structure the text in educational English terminology, format the comparison table, and generate the image for Figure 3.1 (AI-Based Image Restoration Pipeline). All technical explanations, academic references (Zhang et al., 2017; Dong et al., 2016; Chen et al., 2018; Wang et al., 2021), and conceptual connections were cross-checked against the cited academic literature to ensure accurate terminology and avoid misinformation.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    &copy; 2026 李冠緯 (1140318) &bull; Introduction to Multimedia Communications — Final Group Project
-  </footer>
+<footer>
+  © 李冠緯 (1140318) — Group 2. Figure 3.1 image generated with an AI tool (see AI and Source Use).<br>
+  Introduction to Multimedia Communications — Final Group Project | Group 02
+</footer>
 
 </body>
 </html>
