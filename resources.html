@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>Shared Resource Library | Multimedia Denoising & Restoration</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #2563eb;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    nav {
+      background-color: #0f172a;
+      padding: 0.85rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+
+    .nav-container {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .nav-brand { color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.88rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    .nav-links a:hover { background-color: rgba(255,255,255,0.1); color: #ffffff; }
+    .nav-links a.active { background-color: var(--accent); color: #ffffff; font-weight: 600; }
+
+    header.hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #2563eb 100%);
+      color: #ffffff;
+      padding: 2.75rem 1.5rem;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    header.hero h1 { font-size: 2.05rem; margin-bottom: 0.5rem; }
+    header.hero p { font-size: 1rem; color: #dbeafe; max-width: 720px; margin: 0 auto; }
+
+    main { max-width: 960px; margin: 0 auto 4rem auto; padding: 0 1.25rem; }
+
+    section.card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    h2 {
+      color: var(--primary-dark);
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      background-color: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .res-item {
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 0.8rem;
+      background-color: #fcfdfe;
+    }
+
+    .res-title { font-weight: 700; color: #0f172a; margin-bottom: 0.2rem; }
+    .res-meta { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 0.35rem; }
+    .res-desc { font-size: 0.93rem; color: var(--text-main); }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    @media (max-width: 640px) {
+      section.card { padding: 1.25rem; }
+      header.hero h1 { font-size: 1.65rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">Multimedia Denoising Hub</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="page1.html">1. Noise</a>
+        <a href="page2.html">2. Traditional</a>
+        <a href="page3.html">3. AI Restoration</a>
+        <a href="page4.html">4. Audio</a>
+        <a href="page5.html">5. Video</a>
+        <a href="page6.html">6. Evaluation</a>
+        <a href="resources.html" class="active">Resource Library</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>Shared Resource Library</h1>
+    <p>A curated, deduplicated directory of textbooks, foundational research papers, technical standards, and software documentation supporting all six sections of Group 02's Multimedia Denoising &amp; Restoration hub.</p>
+  </header>
+
+  <main>
+    <!-- Section 1 -->
+    <section class="card">
+      <h2>Section 1: Multimedia Noise and Degradation <span class="badge">Used in Page 1</span></h2>
+
+      <div class="res-item">
+        <div class="res-title">1. Gonzalez, R. C., &amp; Woods, R. E. — "Digital Image Processing" (4th ed.)</div>
+        <div class="res-meta">Textbook, Pearson, 2018 &bull; ISBN: 978-0-13-335672-4</div>
+        <div class="res-desc">Establishes the image degradation model \(g = H(f) + n\) and compares probability density functions of standard noise distributions (Chapter 5).</div>
+      </div>
+
+      <div class="res-item">
+        <div class="res-title">2. Foi, A., Trimeche, M., Katkovnik, V., &amp; Egiazarian, K. — "Practical Poissonian-Gaussian Noise Modeling and Fitting for Single-Image Raw-Data"</div>
+        <div class="res-meta">Journal Paper, IEEE Transactions on Image Processing 17(10), 2008 &bull; DOI: <a href="https://doi.org" target="_blank" rel="noopener">10.1109/TIP.2008.2001399</a></div>
+        <div class="res-desc">Demonstrates why real camera sensor noise is signal-dependent (combining photon shot Poisson noise and thermal Gaussian noise).</div>
+      </div>
+
+      <div class="res-item">
+        <div class="res-title">3. International Telecommunication Union — ITU-T Recommendation T.81 (JPEG)</div>
+        <div class="res-meta">Technical Standard, 1992 &bull; <a href="https://itu.int" target="_blank" rel="noopener">ITU-T T.81 Official Standard</a></div>
+        <div class="res-desc">Defines 8&times;8 block DCT and quantization tables, explaining the physical origin of JPEG blocking and ringing compression artifacts.</div>
+      </div>
+
+      <div class="res-item">
+        <div class="res-title">4. Ponomarenko, N., et al. — "Image database TID2013: Peculiarities, results and perspectives"</div>
+        <div class="res-meta">Journal Paper &amp; Dataset, Signal Processing: Image Communication 30, 2015 &bull; DOI: <a href="https://doi.org" target="_blank" rel="noopener">10.1016/j.image.2014.10.009</a> &bull; <a href="http://ponomarenko.info" target="_blank" rel="noopener">TID2013 Dataset</a></div>
+        <div class="res-desc">Provides a benchmark catalogue of 24 distortion types (noise, blur, compression, transmission errors) across 5 severity levels with human visual ratings.</div>
+      </div>
+
+      <div class="res-item">
+        <div class="res-title">5. Cambridge in Colour — "Digital Camera Image Noise" (Parts 1 &amp; 2)</div>
+        <div class="res-meta">Online Tutorial &bull; <a href="https://cambridgeincolour.com" target="_blank" rel="noopener">Cambridge in Colour Tutorial</a></div>
+        <div class="res-desc">Visually illustrates how camera ISO, exposure time, and shadow brightness influence visible luminance and chrominance noise in real photographs.</div>
+      </div>
+
+      <div class="res-item">
+        <div class="res-title">6. scikit-image Development Team — "skimage.util.random_noise" Documentation</div>
+        <div class="res-meta">Software Documentation &bull; <a href="https://scikit-image.org" target="_blank" rel="noopener">scikit-image API Reference</a></div>
+        <div class="res-desc">Details mathematical parameterization for simulating Gaussian, Poisson, salt-and-pepper, and speckle noise in Python.</div>
+      </div>
+
+      <div class="res-item">
+        <div class="res-title">7. Hasinoff, S. W., et al. (Google) — "Burst photography for high dynamic range and low-light imaging on mobile cameras"</div>
+        <div class="res-meta">Research Paper, ACM SIGGRAPH Asia 2016 &bull; <a href="https://research.google" target="_blank" rel="noopener">Google Research Page</a></div>
+        <div class="res-desc">Shows how real mobile camera pipelines suppress low-light sensor noise by aligning and merging multi-frame bursts.</div>
+      </div>
+
+      <div class="res-item">
+        <div class="res-title">8. Dong, C., Deng, Y., Loy, C. C., &amp; Tang, X. — "Compression Artifacts Reduction by a Deep Convolutional Network" (ARCNN)</div>
+        <div class="res-meta">Research Paper, IEEE ICCV 2015 &bull; <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv:1504.06993</a></div>
+        <div class="res-desc">Formulates JPEG blocking and ringing artifact removal as an end-to-end restoration problem with visual before-and-after examples.</div>
+      </div>
+    </section>
+    <!-- Section 2 -->
+    <section class="card">
+      <h2>Section 2: Traditional Image Denoising <span class="badge">Used in Page 2 &amp; Page 5</span></h2>
+
+      <div class="res-item">
+        <div class="res-title">1. Tomasi, C., &amp; Manduchi, R. — "Bilateral Filtering for Gray and Color Images" (IEEE ICCV 1998)</div>
+        <div class="res-meta">Bilateral filtering combining spatial and photometric similarity.</div>
+      </div>
+
+      <div class="res-item">
+        <div class="res-title">2. Buades, A., et al. — "A Non-Local Algorithm for Image Denoising" (IEEE CVPR 2005)</div>
+        <div class="res-meta">Foundational Non-Local Means (NLM) paper for textured preservation.</div>
+      </div>
+
+      <div class="res-item">
+        <div class="res-title">3. OpenCV Team — "Image Denoising — OpenCV Tutorials" <span class="badge">Shared: Page 2 &amp; Page 5</span></div>
+        <div class="res-meta">Practical Python implementation of single and multi-frame NLM.</div>
+      </div>
+
+      <div class="res-item">
+        <div class="res-title">4. scikit-image Team — "Module: filters — scikit-image Documentation"</div>
+        <div class="res-meta">Standardized spatial filter definitions (Mean, Gaussian, Median).</div>
+      </div>
+
+      <div class="res-item">
+        <div class="res-title">5. Wittwer, M. — "Simple image denoising" (EPFL Image Analysis Field Guide, 2023)</div>
+        <div class="res-meta">Interactive tutorial on noise smoothing vs. detail retention trade-offs.</div>
+      </div>
+    </section>
+
+    <!-- Section 3 (Placeholder) -->
+    <section class="card">
+      <h2>Section 3: AI-Based Image Restoration <span class="badge">Page 3 (Pending)</span></h2>
+      <div class="res-item">
+        <div class="res-title">[Pending: Resource 1–5 from Page 3]</div>
+        <div class="res-desc">Reserved for deep learning restoration models (DnCNN, U-Net, SwinIR, etc.).</div>
+      </div>
+    </section>
+    <!-- Section 4 -->
+    <section class="card">
+      <h2>Section 4: Audio Denoising and Speech Enhancement <span class="badge">Used in Page 4</span></h2>
+
+      <div class="res-item">
+        <div class="res-title">1. Boll, S. F. — "Suppression of acoustic noise in speech using spectral subtraction"</div>
+        <div class="res-meta">Journal Paper, IEEE Trans. on Acoustics, Speech, and Signal Processing 27(2), 1979 &bull; DOI: <a href="https://doi.org" target="_blank" rel="noopener">10.1109/TASSP.1979.1163209</a></div>
+        <div class="res-desc">Introduces classical spectral subtraction in the short-time Fourier transform (STFT) domain and explains the origin of musical noise artifacts.</div>
+      </div>
+
+      <div class="res-item">
+        <div class="res-title">2. Ephraim, Y., &amp; Malah, D. — "Speech enhancement using a minimum-mean square error short-time spectral amplitude estimator"</div>
+        <div class="res-meta">Journal Paper, IEEE Trans. on Acoustics, Speech, and Signal Processing 32(6), 1984 &bull; DOI: <a href="https://doi.org" target="_blank" rel="noopener">10.1109/TASSP.1984.1164453</a></div>
+        <div class="res-desc">Establishes statistical MMSE spectral amplitude estimation to suppress background noise while reducing musical noise distortion.</div>
+      </div>
+
+      <div class="res-item">
+        <div class="res-title">3. Loizou, P. C. — "Speech Enhancement: Theory and Practice" (2nd ed.)</div>
+        <div class="res-meta">Textbook, CRC Press, 2013 &bull; ISBN: 978-1-4665-0421-9</div>
+        <div class="res-desc">Comprehensive reference covering time-frequency representations, Wiener filtering, statistical estimators, and speech quality evaluation.</div>
+      </div>
+
+      <div class="res-item">
+        <div class="res-title">4. Valin, J.-M. — "A hybrid DSP/deep learning approach to real-time full-band speech enhancement (RNNoise)"</div>
+        <div class="res-meta">Conference Paper, IEEE International Workshop on Multimedia Signal Processing (MMSP), 2018 &bull; DOI: <a href="https://doi.org" target="_blank" rel="noopener">10.1109/MMSP.2018.8547084</a></div>
+        <div class="res-desc">Demonstrates how combining classical Bark-scale DSP features with recurrent neural networks enables low-latency real-time voice denoising.</div>
+      </div>
+
+      <div class="res-item">
+        <div class="res-title">5. Schröter, H., Escalante-B., A. N., Rosenkranz, T., &amp; Maier, A. — "DeepFilterNet: A low complexity speech enhancement framework for full-band audio based on deep filtering"</div>
+        <div class="res-meta">Conference Paper, IEEE ICASSP, 2022 &bull; DOI: <a href="https://doi.org" target="_blank" rel="noopener">10.1109/ICASSP43922.2022.9747055</a></div>
+        <div class="res-desc">Presents a two-stage deep filtering framework for full-band 48 kHz speech enhancement with low computational overhead.</div>
+      </div>
+
+      <div class="res-item">
+        <div class="res-title">6. Rix, A. W., Beerends, J. G., Hollier, M. P., &amp; Hekstra, A. P. — "Perceptual evaluation of speech quality (PESQ)—a new method for speech quality assessment of telephone networks and codecs"</div>
+        <div class="res-meta">Conference Paper, IEEE ICASSP, 2001 &bull; DOI: <a href="https://doi.org" target="_blank" rel="noopener">10.1109/ICASSP.2001.941023</a></div>
+        <div class="res-desc">Defines the perceptual auditory model behind PESQ for predicting subjective speech quality after denoising and coding.</div>
+      </div>
+    </section>
+    <!-- Section 5 -->
+    <section class="card">
+      <h2>Section 5: Video Denoising &amp; Restoration <span class="badge">Used in Page 5</span></h2>
+
+      <div class="res-item">
+        <div class="res-title">1. Tassano, M., Delon, J., &amp; Veit, T. — "FastDVDnet: Towards Real-Time Deep Video Denoising Without Flow Estimation"</div>
+        <div class="res-meta">Research Paper, IEEE/CVF CVPR 2020 &bull; <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv:1907.12043</a></div>
+        <div class="res-desc">Introduces a two-stage U-Net architecture that performs fast spatial-temporal video denoising without explicit optical flow computation.</div>
+      </div>
+
+      <div class="res-item">
+        <div class="res-title">2. Dabov, K., Foi, A., &amp; Egiazarian, K. — "Video Denoising by Sparse 3D Transform-Domain Collaborative Filtering" (VBM3D)</div>
+        <div class="res-meta">Conference Paper, EUSIPCO 2007 &bull; <a href="https://tuni.fi" target="_blank" rel="noopener">Official BM3D Page (Tampere University)</a></div>
+        <div class="res-desc">Extends block-matching 3D collaborative filtering across consecutive video frames, serving as the classical baseline for video denoising.</div>
+      </div>
+
+      <div class="res-item">
+        <div class="res-title">3. Wang, X., Chan, K. C. K., Yu, K., Dong, C., &amp; Loy, C. C. — "EDVR: Video Restoration with Enhanced Deformable Convolutional Networks"</div>
+        <div class="res-meta">Research Paper, IEEE/CVF CVPR Workshops 2019 &bull; <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv:1905.02716</a></div>
+        <div class="res-desc">Uses pyramid deformable convolutions and temporal-spatial attention to align and fuse multiple degraded video frames.</div>
+      </div>
+
+      <div class="res-item">
+        <div class="res-title">4. Lai, W.-S., Huang, J.-B., Wang, O., Shechtman, E., Yumer, E., &amp; Yang, M.-H. — "Learning Blind Video Temporal Consistency"</div>
+        <div class="res-meta">Research Paper, ECCV 2018 &bull; <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv:1808.00449</a></div>
+        <div class="res-desc">Addresses temporal flickering caused by per-frame image processing using a recurrent post-processing network trained with perceptual and temporal losses.</div>
+      </div>
+
+      <div class="res-item">
+        <div class="res-title">5. Wan, Z., Zhang, B., Chen, D., &amp; Liao, J. — "Bringing Old Films Back to Life"</div>
+        <div class="res-meta">Research Paper, IEEE/CVF CVPR 2022 &bull; <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv:2203.17276</a></div>
+        <div class="res-desc">Demonstrates real-world archival film restoration combining scratch detection, spatial restoration, and temporal consistency enforcement.</div>
+      </div>
+
+      <div class="res-item">
+        <div class="res-title">6. Chen, C., Chen, Q., Do, M. N., &amp; Koltun, V. — "Seeing Motion in the Dark"</div>
+        <div class="res-meta">Research Paper, IEEE/CVF ICCV 2019 &bull; <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv:1904.07008</a></div>
+        <div class="res-desc">Presents an end-to-end pipeline for restoring heavily noisy, extreme low-light raw video sequences while preserving motion stability.</div>
+      </div>
+
+      <div class="res-item">
+        <div class="res-title">7. Horn, B. K. P., &amp; Schunck, B. G. — "Determining Optical Flow"</div>
+        <div class="res-meta">Journal Paper, Artificial Intelligence 17, 1981 &bull; DOI: <a href="https://doi.org" target="_blank" rel="noopener">10.1016/0004-3702(81)90024-2</a></div>
+        <div class="res-desc">Establishes the foundational variational formulation for estimating pixel motion fields between consecutive frames for temporal alignment.</div>
+      </div>
+    </section>
+    <!-- Section 6 -->
+    <section class="card">
+      <h2>Section 6: Quality Evaluation &amp; System Trade-offs <span class="badge">Used in Page 6</span></h2>
+
+      <div class="res-item">
+        <div class="res-title">1. Wang, Z., Bovik, A. C., Sheikh, H. R., &amp; Simoncelli, E. P. — "Image Quality Assessment: From Error Visibility to Structural Similarity"</div>
+        <div class="res-meta">Journal Paper, IEEE Transactions on Image Processing 13(4), 2004 &bull; DOI: <a href="https://doi.org" target="_blank" rel="noopener">10.1109/TIP.2003.819861</a></div>
+        <div class="res-desc">Introduces Structural Similarity Index (SSIM) comparing luminance, contrast, and structure rather than raw pixel-wise MSE differences.</div>
+      </div>
+
+      <div class="res-item">
+        <div class="res-title">2. Zhang, R., Isola, P., Efros, A. A., Shechtman, E., &amp; Wang, O. — "The Unreasonable Effectiveness of Deep Features as a Perceptual Metric" (LPIPS)</div>
+        <div class="res-meta">Conference Paper, IEEE/CVF CVPR 2018 &bull; DOI: <a href="https://doi.org" target="_blank" rel="noopener">10.1109/CVPR.2018.00068</a> &bull; <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv:1801.03924</a></div>
+        <div class="res-desc">Demonstrates how pretrained deep CNN feature distances align closely with human visual perception and overcome the blur bias of PSNR.</div>
+      </div>
+
+      <div class="res-item">
+        <div class="res-title">3. International Telecommunication Union — ITU-T Recommendation P.862: "Perceptual evaluation of speech quality (PESQ)"</div>
+        <div class="res-meta">Technical Standard, 2001 &bull; <a href="https://itu.int" target="_blank" rel="noopener">ITU-T P.862 Official Standard</a></div>
+        <div class="res-desc">Standardizes perceptual audio quality scoring (PESQ) mapping objective signal distortions to subjective Mean Opinion Scores (MOS).</div>
+      </div>
+
+      <div class="res-item">
+        <div class="res-title">4. Taal, C. H., Hendriks, R. C., Heusdens, R., &amp; Jensen, J. — "An Algorithm for Intelligibility Prediction of Time-Frequency Weighted Noisy Speech" (STOI)</div>
+        <div class="res-meta">Journal Paper, IEEE Transactions on Audio, Speech, and Language Processing 19(7), 2011 &bull; DOI: <a href="https://doi.org" target="_blank" rel="noopener">10.1109/TASL.2011.2114881</a></div>
+        <div class="res-desc">Introduces Short-Time Objective Intelligibility (STOI) for evaluating whether denoised speech words remain clear and understandable.</div>
+      </div>
+
+      <div class="res-item">
+        <div class="res-title">5. Blau, Y., &amp; Michaeli, T. — "The Perception-Distortion Tradeoff"</div>
+        <div class="res-meta">Conference Paper, IEEE/CVF CVPR 2018 &bull; DOI: <a href="https://doi.org" target="_blank" rel="noopener">10.1109/CVPR.2018.00652</a> &bull; <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv:1711.06077</a></div>
+        <div class="res-desc">Proves mathematically why minimizing pixel-wise distortion (high PSNR) and maximizing perceptual realism cannot be simultaneously optimized.</div>
+      </div>
+
+      <div class="res-item">
+        <div class="res-title">6. scikit-image Development Team — "Module: metrics (mean_squared_error, peak_signal_noise_ratio, structural_similarity)"</div>
+        <div class="res-meta">Software Documentation &bull; <a href="https://scikit-image.org" target="_blank" rel="noopener">scikit-image Metrics API</a></div>
+        <div class="res-desc">Provides exact equations, parameter specifications (such as <code>data_range</code> and window size), and implementation details for MSE, PSNR, and SSIM.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Shared Resource Library &bull; Group 02: Multimedia Denoising &amp; Restoration &bull; Introduction to Multimedia Communications (2026)
+  </footer>
+
+</body>
+</html>
