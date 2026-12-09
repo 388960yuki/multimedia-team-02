@@ -87,7 +87,6 @@
 
   .box { background: var(--card-bg); border: 1px solid var(--border); border-left: 4px solid var(--secondary); border-radius: 8px; padding: 1.2rem 1.5rem; }
   .formula { text-align: center; font-size: 1.25rem; font-weight: 600; color: var(--primary); margin: 1rem 0; }
-  .draft-note { background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; padding: 0.8rem 1rem; border-radius: 6px; font-size: 0.9rem; }
 
   hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0 1rem; }
 
@@ -191,14 +190,12 @@
       </linearGradient>
     </defs>
     <rect x="10" y="10" width="840" height="290" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
-    <text x="430" y="42" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">Multimedia Restoration Evaluation Spectrum (Week 2 Draft)</text>
+    <text x="430" y="42" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">Multimedia Restoration Evaluation Spectrum</text>
 
-    <!-- Spectrum Arrow Bar -->
     <rect x="70" y="65" width="720" height="14" rx="7" fill="url(#spectrumGrad)" />
     <text x="70" y="96" text-anchor="start" font-size="12" font-weight="600" fill="#1e3a8a">&larr; Mathematical Fidelity (Pixel / Waveform Error)</text>
     <text x="790" y="96" text-anchor="end" font-size="12" font-weight="600" fill="#0f766e">Human Perceptual Realism (HVS / Auditory) &rarr;</text>
 
-    <!-- Card 1: Pixel-Level -->
     <rect x="45" y="118" width="240" height="155" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
     <rect x="45" y="118" width="240" height="32" rx="8" fill="#1e3a8a"/>
     <text x="165" y="139" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">1. Pixel-Level Distortion</text>
@@ -208,7 +205,6 @@
     <text x="165" y="241" text-anchor="middle" font-size="11.5" fill="#dc2626">&minus; Rewards blurry/over-smoothed</text>
     <text x="165" y="257" text-anchor="middle" font-size="11.5" fill="#dc2626">outputs; ignores texture loss</text>
 
-    <!-- Card 2: Structural & Perceptual -->
     <rect x="310" y="118" width="240" height="155" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
     <rect x="310" y="118" width="240" height="32" rx="8" fill="#2563eb"/>
     <text x="430" y="139" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">2. Structural &amp; Deep Perceptual</text>
@@ -218,7 +214,6 @@
     <text x="430" y="241" text-anchor="middle" font-size="11.5" fill="#dc2626">&minus; Needs clean reference image;</text>
     <text x="430" y="257" text-anchor="middle" font-size="11.5" fill="#dc2626">higher compute cost (LPIPS)</text>
 
-    <!-- Card 3: Audio Perceptual -->
     <rect x="575" y="118" width="240" height="155" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
     <rect x="575" y="118" width="240" height="32" rx="8" fill="#0d9488"/>
     <text x="695" y="139" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">3. Domain-Specific Audio</text>
@@ -233,23 +228,78 @@
 </section>
 
 <section>
-<h2>3. Task–Metric Comparison Table</h2>
-<div class="info-box">
-  <p class="draft-note"><em>[Week 3 Placeholder]</em> A structured Task–Metric Comparison Table (mapping Image Denoising, Super-Resolution/Deblurring, Audio Enhancement, and Video Restoration to MSE/PSNR, SSIM, LPIPS, PESQ/STOI, and VMAF along with their limitations) will be added in Week 3.</p>
+<h2>3. Task–Metric Comparison and Limitations</h2>
+<p><em>Sources for the table: see Section 6 (resources 1–6 and 7).</em></p>
+<div class="table-wrap">
+<table>
+  <tr>
+    <th>Restoration Task / Domain</th>
+    <th>Common Metrics</th>
+    <th>What It Captures</th>
+    <th>Key Limitations &amp; Caveats</th>
+  </tr>
+  <tr>
+    <td><strong>Image Denoising</strong></td>
+    <td>PSNR, SSIM, LPIPS</td>
+    <td>Noise suppression, edge structure, and fine surface texture</td>
+    <td>High PSNR can reflect over-smoothing; LPIPS requires a clean reference and extra compute.</td>
+  </tr>
+  <tr>
+    <td><strong>Super-Resolution &amp; Deblurring</strong></td>
+    <td>PSNR, SSIM, LPIPS</td>
+    <td>Pixel fidelity vs. plausible high-frequency detail generation</td>
+    <td>Perception–distortion tradeoff: sharper GAN/diffusion outputs may score lower on PSNR.</td>
+  </tr>
+  <tr>
+    <td><strong>Audio Noise Reduction</strong></td>
+    <td>PESQ, STOI</td>
+    <td>Perceived speech quality (MOS mapping) and word intelligibility</td>
+    <td>Focused on speech signals; less suitable for general music or severe non-linear artifacts.</td>
+  </tr>
+  <tr>
+    <td><strong>Video Denoising &amp; Restoration</strong></td>
+    <td>PSNR, SSIM, LPIPS, VMAF</td>
+    <td>Spatial detail, perceptual viewing quality, and temporal stability</td>
+    <td>Single-frame metrics miss inter-frame flicker unless paired with temporal or sequence evaluation.</td>
+  </tr>
+</table>
 </div>
 </section>
 
 <section>
 <h2>4. Real-World Applications</h2>
 <div class="info-box">
-  <p class="draft-note"><em>[Week 3 Placeholder]</em> Two cited real-world case studies (e.g., perceptual quality optimization in video streaming codecs and clinical/telecom speech enhancement evaluation) will be completed in Week 3.</p>
+<ol>
+  <li><strong>Perceptual video quality modeling in streaming (VMAF)</strong>: Streaming services adapt video quality
+    to network conditions where simple PSNR often diverges from viewer satisfaction. Netflix introduced VMAF,
+    combining elementary quality metrics and visual fidelity features with temporal motion cues via a machine
+    learning model to predict subjective viewing scores (Li et al., 2016). Source: resource 7 below.</li>
+  <li><strong>Speech enhancement evaluation in communication and assistive audio</strong>: When background noise is
+    suppressed in voice calls or hearing-assistive audio, overly aggressive filtering can distort speech
+    consonants. Combining PESQ (ITU-T P.862, 2001) and STOI (Taal et al., 2011) helps engineers verify both
+    perceived speech quality and intelligibility. Sources: resources 3 and 4 below.</li>
+</ol>
 </div>
 </section>
 
 <section>
 <h2>5. Connections to Other Pages</h2>
 <div class="info-box">
-  <p class="draft-note"><em>[Week 3 Placeholder]</em> Contextual internal links explaining how evaluation metrics connect to <a href="page3.html">AI-Based Image Restoration</a>, <a href="page4.html">Audio Noise Reduction</a>, and <a href="1140328video-denoising.html">Video Denoising and Restoration</a> will be finalized in Week 3.</p>
+<p>
+  <a href="page3.html">AI-Based Image Restoration</a>:
+  Neural denoisers, deblurrers, and super-resolution networks trained with pixel losses versus perceptual
+  losses face the perception–distortion tradeoff analyzed here when comparing PSNR against LPIPS.
+</p>
+<p>
+  <a href="page4.html">Audio Noise Reduction</a>:
+  Time–frequency denoising and speech enhancement algorithms must be checked with perceptual and intelligibility
+  metrics such as PESQ and STOI so background noise drops without harming speech clarity.
+</p>
+<p>
+  <a href="1140328video-denoising.html">Video Denoising and Restoration</a>:
+  Temporal consistency and flicker reduction across frames are vital in video restoration, where evaluating
+  isolated frames alone cannot reveal temporal instability.
+</p>
 </div>
 </section>
 
@@ -301,6 +351,13 @@
     Concept: Practical computation and parameterization (such as <code>data_range</code> and window size) of MSE, PSNR, and SSIM.
     Why open: Provides exact formulas, implementation notes, and edge-case warnings for computing image quality metrics.
   </li>
+  <li>
+    <strong>Li, Z., et al. (Netflix) — "Toward a Practical Perceptual Video Quality Metric."</strong>
+    Netflix TechBlog article, 2016.
+    <a href="https://netflixtechblog.com/toward-a-practical-perceptual-video-quality-metric-653f208b9652">netflixtechblog.com</a><br>
+    Concept: VMAF combining quality features and temporal motion cues to predict perceptual video quality.
+    Why open: Shows how streaming systems bridge objective metrics and human viewing experience in production.
+  </li>
 </ol>
 </div>
 </section>
@@ -308,7 +365,23 @@
 <section>
 <h2>7. Learning Reflection and Verification</h2>
 <div class="box">
-  <p class="draft-note"><em>[Week 3 Placeholder]</em> Key learning points, one limitation/misconception, one verified claim, and a 100–150 word learning reflection will be added in Week 3.</p>
+  <p><strong>Key learning points:</strong> Pixel-error metrics (MSE, PSNR) differ from structural/perceptual
+  metrics (SSIM, LPIPS) and speech metrics (PESQ, STOI); choosing the right metric depends on the medium,
+  task, and human perceptual goal.</p>
+  <p><strong>A limitation / misconception:</strong> "A higher PSNR score always means a visually better
+  restored image." Over-smoothing can raise PSNR while erasing fine textures, and single-frame scores do not
+  capture temporal flicker in video.</p>
+  <p><strong>A verified claim:</strong> "Minimizing distortion (such as MSE) and achieving high perceptual
+  quality are fundamentally in tension in restoration tasks." Checked in Blau &amp; Michaeli (2018, resource 5),
+  which formalizes the perception–distortion tradeoff.</p>
+  <p><strong>Learning reflection (100–150 words):</strong>
+  Before working on this section, I assumed a higher PSNR score always meant a cleaner, better-restored image.
+  Through this project, I learned that pixel-level metrics like MSE and PSNR can favor over-smoothed results
+  that lose fine texture, whereas perceptual metrics like SSIM and LPIPS—and speech metrics like PESQ and STOI—capture
+  qualities closer to human perception. Building the task–metric comparison also showed me that no single metric
+  fits every restoration task or medium. Writing this page taught me to connect evaluation criteria directly to AI
+  image restoration, audio denoising, and video restoration rather than treating numbers in isolation. Checking the
+  primary papers and standards helped me verify each metric's scope and avoid overclaiming what a score proves.</p>
 </div>
 </section>
 
@@ -316,10 +389,11 @@
 <h2>AI and Source Use</h2>
 <div class="info-box">
 <p>
-  I used Gemini (an AI assistant) to structure the Week 2 outline, refine the English technical explanations,
-  draft the annotated resource list, and adapt the content to our group's shared HTML/CSS template and inline SVG
-  diagram. I personally reviewed the text, verified every DOI and official URL against the primary sources, and
-  checked that the technical definitions match our course scope. AI output was not used as a source in itself.
+  I used Gemini (an AI assistant) to structure the Week 2 and Week 3 sections, refine the English technical
+  explanations and reflection, draft the comparison table and annotated resource list, and adapt the layout to
+  our group's shared HTML/CSS template and inline SVG diagram. I personally reviewed the text, checked the
+  links and citations, and verified that the content aligns with our course scope. AI output was not used as a
+  source in itself.
 </p>
 </div>
 </section>
