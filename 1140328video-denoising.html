@@ -148,6 +148,12 @@
   by roughly &radic;N. This is the main advantage that video has over a single image.
 </p>
 
+  <figure>
+  <img src="1140328-noise-vs-frames.png" style="max-width:100%"
+       alt="Averaging more frames of a static scene reduces noise roughly as one over square root of N">
+  <figcaption>Figure 2. Noise reduction by averaging frames of a static scene (simulation; original code and figure by 陳韋廷).</figcaption>
+</figure>
+
 <h3>2.2 Spatial vs. temporal processing</h3>
 <p>
   <strong>Spatial</strong> processing uses neighboring pixels inside one frame. It works anywhere, but
@@ -349,7 +355,8 @@
 <p>
   I used Claude (an AI assistant) to produce an initial HTML template and a first draft of the text, comparison table,
   and resource list. I then checked the technical claims and each citation against the original sources
-  . AI output was not used as a source in itself.
+  . The Python script for Figure 2 was drafted with Claude; I ran it myself in Google Colab and checked that the result follows σ/√N.
+  AI output was not used as a source in itself.
 </p>
 </div>
 </section>
