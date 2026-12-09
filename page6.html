@@ -21,6 +21,11 @@
     color: var(--text);
     line-height: 1.6;
   }
+  .skip-link {
+    position: absolute; left: -999px; top: 0;
+    background: #fff; color: var(--primary); padding: 0.5rem 1rem; z-index: 200;
+  }
+  .skip-link:focus { left: 0; }
   nav {
     background: var(--primary);
     padding: 1rem 5%;
@@ -45,7 +50,7 @@
     text-align: center;
   }
   header h1 { font-size: 2.2rem; margin-bottom: 0.8rem; }
-  header p { font-size: 1.05rem; opacity: 0.9; max-width: 700px; margin: 0 auto; }
+  header p { font-size: 1.05rem; opacity: 0.95; max-width: 700px; margin: 0 auto; }
 
   main { max-width: 1100px; margin: 2.5rem auto; padding: 0 5%; }
   section { margin-bottom: 3rem; }
@@ -77,6 +82,7 @@
     border: 1px solid var(--border);
     margin: 1rem 0;
   }
+  caption { text-align: left; font-size: 0.9rem; color: var(--muted); padding: 0 0 0.4rem; caption-side: top; }
   th, td { padding: 0.9rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); font-size: 0.93rem; }
   th { background: #f1f5f9; color: var(--primary); font-weight: 600; }
   .table-wrap { overflow-x: auto; }
@@ -102,7 +108,9 @@
 </head>
 <body>
 
-<nav>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<nav aria-label="Main navigation">
   <a href="index.html" class="brand">Multimedia Team 02</a>
   <div class="links">
     <a href="index.html">Home</a>
@@ -111,7 +119,7 @@
     <a href="page3.html">3. AI Restoration</a>
     <a href="page4.html">4. Audio</a>
     <a href="1140328video-denoising.html">5. Video</a>
-    <a href="page6.html" class="active">6. Evaluation</a>
+    <a href="page6.html" class="active" aria-current="page">6. Evaluation</a>
     <a href="resources.html">Resource Library</a>
   </div>
 </nav>
@@ -120,11 +128,11 @@
   <h1>Restoration Quality and Applications</h1>
   <p>Topic 2: Multimedia Denoising and Restoration · Section 6</p>
   <p style="margin-top:0.6rem; font-size:0.95rem;">
-    Author: [謝睿涵] ([1140451]) · Section owner: Restoration Quality and Applications · Group [2]
+    Author: 謝睿涵 (1140451) · Section owner: Restoration Quality and Applications · Group 2
   </p>
 </header>
 
-<main>
+<main id="main-content">
 
 <section>
 <h2>1. Overview</h2>
@@ -134,7 +142,9 @@
   audio clip, or video has been successfully restored? Evaluation metrics quantify the difference between the
   restored output (<em>f&#770;</em>) and the clean ground-truth reference (<em>f</em>). Because human perception
   of visual and auditory quality is complex, restoration evaluation relies on a combination of pixel-level
-  distortion metrics, perceptual quality metrics, and domain-specific audio scores.
+  distortion metrics, perceptual quality metrics, and domain-specific audio scores. All metrics on this page are
+  <em>full-reference</em> metrics: they need a clean original to compare against, which real-world damaged
+  media often does not have.
 </p>
 </div>
 </section>
@@ -168,20 +178,22 @@
   Modern <strong>perceptual metrics</strong> such as <strong>LPIPS</strong> (Learned Perceptual Image Patch
   Similarity) pass both the restored and reference images through a pre-trained convolutional neural network
   and compute the distance between their deep feature activations (Zhang et al., 2018). This captures semantic
-  and textural realism that pixel-wise formulas miss, highlighting the <em>perception–distortion tradeoff</em>
+  and textural realism that pixel-wise formulas miss, highlighting the <em>perception&ndash;distortion tradeoff</em>
   (Blau &amp; Michaeli, 2018).
 </p>
 
 <h3>2.3 Audio Quality Metrics (PESQ &amp; STOI)</h3>
 <p>
-  Because human hearing is sensitive to frequency masking and phase shifts, raw waveform MSE correlates poorly
-  with perceived audio quality. Specialized metrics such as <strong>PESQ</strong> (Perceptual Evaluation of Speech
+  Raw waveform MSE correlates poorly with perceived audio quality: two signals that sound nearly identical
+  (for example, with a small time or phase shift) can have a large MSE, while distortions that human hearing
+  masks are not weighted at all. Specialized metrics such as <strong>PESQ</strong> (Perceptual Evaluation of Speech
   Quality; ITU-T P.862, 2001) and <strong>STOI</strong> (Short-Time Objective Intelligibility; Taal et al., 2011)
-  model the human auditory system to evaluate both speech naturalness and word intelligibility after denoising.
+  model the human auditory system to evaluate speech naturalness and word intelligibility after denoising.
+  Note that PESQ is an older standard; ITU-T P.863 (POLQA) is its later successor.
 </p>
 
 <figure>
-  <svg viewBox="0 0 860 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spectrum of Multimedia Restoration Quality Metrics">
+  <svg viewBox="0 0 860 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spectrum of Multimedia Restoration Quality Metrics, from pixel-level fidelity (MSE and PSNR) through structural and perceptual metrics (SSIM and LPIPS) to audio-specific metrics (PESQ and STOI)">
     <defs>
       <linearGradient id="spectrumGrad" x1="0%" y1="0%" x2="100%" y2="0%">
         <stop offset="0%" stop-color="#1e3a8a" />
@@ -201,42 +213,43 @@
     <text x="165" y="139" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">1. Pixel-Level Distortion</text>
     <text x="165" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">MSE &amp; PSNR</text>
     <text x="165" y="195" text-anchor="middle" font-size="11.5" fill="#475569">Measures exact pixel differences</text>
-    <text x="165" y="218" text-anchor="middle" font-size="11.5" fill="#16a34a">+ Fast, simple, standardized</text>
-    <text x="165" y="241" text-anchor="middle" font-size="11.5" fill="#dc2626">&minus; Rewards blurry/over-smoothed</text>
-    <text x="165" y="257" text-anchor="middle" font-size="11.5" fill="#dc2626">outputs; ignores texture loss</text>
+    <text x="165" y="218" text-anchor="middle" font-size="11.5" fill="#15803d">+ Fast, simple, standardized</text>
+    <text x="165" y="241" text-anchor="middle" font-size="11.5" fill="#b91c1c">&minus; Rewards blurry/over-smoothed</text>
+    <text x="165" y="257" text-anchor="middle" font-size="11.5" fill="#b91c1c">outputs; ignores texture loss</text>
 
     <rect x="310" y="118" width="240" height="155" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
     <rect x="310" y="118" width="240" height="32" rx="8" fill="#2563eb"/>
     <text x="430" y="139" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">2. Structural &amp; Deep Perceptual</text>
     <text x="430" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">SSIM &amp; LPIPS</text>
     <text x="430" y="195" text-anchor="middle" font-size="11.5" fill="#475569">Luminance, structure &amp; CNN features</text>
-    <text x="430" y="218" text-anchor="middle" font-size="11.5" fill="#16a34a">+ Aligns with human vision (HVS)</text>
-    <text x="430" y="241" text-anchor="middle" font-size="11.5" fill="#dc2626">&minus; Needs clean reference image;</text>
-    <text x="430" y="257" text-anchor="middle" font-size="11.5" fill="#dc2626">higher compute cost (LPIPS)</text>
+    <text x="430" y="218" text-anchor="middle" font-size="11.5" fill="#15803d">+ Aligns with human vision (HVS)</text>
+    <text x="430" y="241" text-anchor="middle" font-size="11.5" fill="#b91c1c">&minus; Needs clean reference image;</text>
+    <text x="430" y="257" text-anchor="middle" font-size="11.5" fill="#b91c1c">higher compute cost (LPIPS)</text>
 
     <rect x="575" y="118" width="240" height="155" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
     <rect x="575" y="118" width="240" height="32" rx="8" fill="#0d9488"/>
     <text x="695" y="139" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">3. Domain-Specific Audio</text>
     <text x="695" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">PESQ &amp; STOI</text>
     <text x="695" y="195" text-anchor="middle" font-size="11.5" fill="#475569">Auditory masking &amp; intelligibility</text>
-    <text x="695" y="218" text-anchor="middle" font-size="11.5" fill="#16a34a">+ Predicts speech clarity &amp; MOS</text>
-    <text x="695" y="241" text-anchor="middle" font-size="11.5" fill="#dc2626">&minus; Specialized for speech; not</text>
-    <text x="695" y="257" text-anchor="middle" font-size="11.5" fill="#dc2626">designed for general music</text>
+    <text x="695" y="218" text-anchor="middle" font-size="11.5" fill="#15803d">+ Predicts speech clarity &amp; MOS</text>
+    <text x="695" y="241" text-anchor="middle" font-size="11.5" fill="#b91c1c">&minus; Specialized for speech; not</text>
+    <text x="695" y="257" text-anchor="middle" font-size="11.5" fill="#b91c1c">designed for general music</text>
   </svg>
-  <figcaption>Figure 1. Spectrum of multimedia restoration quality metrics from pixel-level fidelity to human perceptual alignment (original diagram by [謝睿涵], created with inline SVG; concepts based on Wang et al., 2004, Zhang et al., 2018, and Blau &amp; Michaeli, 2018).</figcaption>
+  <figcaption>Figure 1. Spectrum of multimedia restoration quality metrics from pixel-level fidelity to human perceptual alignment (original diagram by 謝睿涵, created with inline SVG; concepts based on Wang et al., 2004, Zhang et al., 2018, and Blau &amp; Michaeli, 2018).</figcaption>
 </figure>
 </section>
 
 <section>
-<h2>3. Task–Metric Comparison and Limitations</h2>
-<p><em>Sources for the table: see Section 6 (resources 1–6 and 7).</em></p>
+<h2>3. Task&ndash;Metric Comparison and Limitations</h2>
+<p class="meta">Sources for the table: see Section 6 (resources 1&ndash;7).</p>
 <div class="table-wrap">
 <table>
+  <caption>Table 1. Which metrics fit which restoration task, and where they fall short.</caption>
   <tr>
-    <th>Restoration Task / Domain</th>
-    <th>Common Metrics</th>
-    <th>What It Captures</th>
-    <th>Key Limitations &amp; Caveats</th>
+    <th scope="col">Restoration Task / Domain</th>
+    <th scope="col">Common Metrics</th>
+    <th scope="col">What It Captures</th>
+    <th scope="col">Key Limitations &amp; Caveats</th>
   </tr>
   <tr>
     <td><strong>Image Denoising</strong></td>
@@ -248,7 +261,7 @@
     <td><strong>Super-Resolution &amp; Deblurring</strong></td>
     <td>PSNR, SSIM, LPIPS</td>
     <td>Pixel fidelity vs. plausible high-frequency detail generation</td>
-    <td>Perception–distortion tradeoff: sharper GAN/diffusion outputs may score lower on PSNR.</td>
+    <td>Perception&ndash;distortion tradeoff: sharper GAN/diffusion outputs may score lower on PSNR.</td>
   </tr>
   <tr>
     <td><strong>Audio Noise Reduction</strong></td>
@@ -286,13 +299,23 @@
 <h2>5. Connections to Other Pages</h2>
 <div class="info-box">
 <p>
+  <a href="page1.html">Multimedia Noise and Degradation</a>:
+  Each degradation type (Gaussian or impulse noise, blur, compression artifacts) damages a signal differently,
+  so the metric must be chosen to expose that damage; a single PSNR value cannot tell blur from noise.
+</p>
+<p>
+  <a href="page2.html">Traditional Image Denoising</a>:
+  Mean, Gaussian, median, bilateral, and non-local means filters are compared with PSNR and SSIM here;
+  stronger smoothing can raise PSNR while edges and detail are lost, which is exactly the limitation shown on this page.
+</p>
+<p>
   <a href="page3.html">AI-Based Image Restoration</a>:
   Neural denoisers, deblurrers, and super-resolution networks trained with pixel losses versus perceptual
-  losses face the perception–distortion tradeoff analyzed here when comparing PSNR against LPIPS.
+  losses face the perception&ndash;distortion tradeoff analyzed here when comparing PSNR against LPIPS.
 </p>
 <p>
   <a href="page4.html">Audio Noise Reduction</a>:
-  Time–frequency denoising and speech enhancement algorithms must be checked with perceptual and intelligibility
+  Time&ndash;frequency denoising and speech enhancement algorithms must be checked with perceptual and intelligibility
   metrics such as PESQ and STOI so background noise drops without harming speech clarity.
 </p>
 <p>
@@ -308,51 +331,51 @@
 <div class="info-box">
 <ol>
   <li>
-    <strong>Wang, Z., Bovik, A. C., Sheikh, H. R., &amp; Simoncelli, E. P. — "Image Quality Assessment: From Error Visibility to Structural Similarity."</strong>
+    <strong>Wang, Z., Bovik, A. C., Sheikh, H. R., &amp; Simoncelli, E. P. &mdash; "Image Quality Assessment: From Error Visibility to Structural Similarity."</strong>
     Journal paper, IEEE Transactions on Image Processing 13(4), 2004.
     DOI: <a href="https://doi.org/10.1109/TIP.2003.819861">10.1109/TIP.2003.819861</a><br>
     Concept: Structural Similarity Index (SSIM) comparing luminance, contrast, and structure instead of raw pixel differences.
     Why open: The foundational paper on SSIM; visually demonstrates why two distorted images with identical MSE can look completely different to the human eye.
   </li>
   <li>
-    <strong>Zhang, R., Isola, P., Efros, A. A., Shechtman, E., &amp; Wang, O. — "The Unreasonable Effectiveness of Deep Features as a Perceptual Metric."</strong>
+    <strong>Zhang, R., Isola, P., Efros, A. A., Shechtman, E., &amp; Wang, O. &mdash; "The Unreasonable Effectiveness of Deep Features as a Perceptual Metric."</strong>
     Conference paper, IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2018.
-    DOI: <a href="https://doi.org/10.1109/CVPR.2018.00068">10.1109/CVPR.2018.00068</a> ·
+    DOI: <a href="https://doi.org/10.1109/CVPR.2018.00068">10.1109/CVPR.2018.00068</a> &middot;
     <a href="https://arxiv.org/abs/1801.03924">arXiv:1801.03924</a><br>
     Concept: Learned Perceptual Image Patch Similarity (LPIPS) using deep neural network features.
     Why open: Explains how pretrained CNN representations mirror human perceptual judgment and overcome the blur bias of PSNR.
   </li>
   <li>
-    <strong>International Telecommunication Union — ITU-T Recommendation P.862: "Perceptual evaluation of speech quality (PESQ)."</strong>
+    <strong>International Telecommunication Union &mdash; ITU-T Recommendation P.862: "Perceptual evaluation of speech quality (PESQ)."</strong>
     Technical standard, 2001.
     <a href="https://www.itu.int/rec/T-REC-P.862">itu.int/rec/T-REC-P.862</a><br>
     Concept: Standardized perceptual audio quality scoring (PESQ) for speech enhancement and noise reduction.
     Why open: The official telecommunication standard defining how objective signal distortions map to subjective Mean Opinion Scores (MOS).
   </li>
   <li>
-    <strong>Taal, C. H., Hendriks, R. C., Heusdens, R., &amp; Jensen, J. — "An Algorithm for Intelligibility Prediction of Time–Frequency Weighted Noisy Speech."</strong>
+    <strong>Taal, C. H., Hendriks, R. C., Heusdens, R., &amp; Jensen, J. &mdash; "An Algorithm for Intelligibility Prediction of Time&ndash;Frequency Weighted Noisy Speech."</strong>
     Journal paper, IEEE Transactions on Audio, Speech, and Language Processing 19(7), 2011.
     DOI: <a href="https://doi.org/10.1109/TASL.2011.2114881">10.1109/TASL.2011.2114881</a><br>
     Concept: Short-Time Objective Intelligibility (STOI) metric for evaluating denoised speech clarity.
     Why open: Shows why measuring speech intelligibility (whether words are understandable) is distinct from overall audio naturalness.
   </li>
   <li>
-    <strong>Blau, Y., &amp; Michaeli, T. — "The Perception-Distortion Tradeoff."</strong>
+    <strong>Blau, Y., &amp; Michaeli, T. &mdash; "The Perception-Distortion Tradeoff."</strong>
     Conference paper, IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2018.
-    DOI: <a href="https://doi.org/10.1109/CVPR.2018.00652">10.1109/CVPR.2018.00652</a> ·
+    DOI: <a href="https://doi.org/10.1109/CVPR.2018.00652">10.1109/CVPR.2018.00652</a> &middot;
     <a href="https://arxiv.org/abs/1711.06077">arXiv:1711.06077</a><br>
     Concept: Fundamental mathematical limitation between minimizing distortion (high PSNR) and maximizing perceptual realism.
     Why open: Proves theoretically why no single metric can simultaneously optimize pixel-wise accuracy and human visual realism.
   </li>
   <li>
-    <strong>scikit-image project — "Module: metrics (mean_squared_error, peak_signal_noise_ratio, structural_similarity)" documentation.</strong>
-    Software documentation.
+    <strong>scikit-image project &mdash; "Module: metrics (mean_squared_error, peak_signal_noise_ratio, structural_similarity)" documentation.</strong>
+    Software documentation (current stable version).
     <a href="https://scikit-image.org/docs/stable/api/skimage.metrics.html">scikit-image.org</a><br>
     Concept: Practical computation and parameterization (such as <code>data_range</code> and window size) of MSE, PSNR, and SSIM.
     Why open: Provides exact formulas, implementation notes, and edge-case warnings for computing image quality metrics.
   </li>
   <li>
-    <strong>Li, Z., et al. (Netflix) — "Toward a Practical Perceptual Video Quality Metric."</strong>
+    <strong>Li, Z., Aaron, A., Katsavounidis, I., Moorthy, A., &amp; Manohara, M. (Netflix) &mdash; "Toward a Practical Perceptual Video Quality Metric."</strong>
     Netflix TechBlog article, 2016.
     <a href="https://netflixtechblog.com/toward-a-practical-perceptual-video-quality-metric-653f208b9652">netflixtechblog.com</a><br>
     Concept: VMAF combining quality features and temporal motion cues to predict perceptual video quality.
@@ -373,12 +396,12 @@
   capture temporal flicker in video.</p>
   <p><strong>A verified claim:</strong> "Minimizing distortion (such as MSE) and achieving high perceptual
   quality are fundamentally in tension in restoration tasks." Checked in Blau &amp; Michaeli (2018, resource 5),
-  which formalizes the perception–distortion tradeoff.</p>
-  <p><strong>Learning reflection (100–150 words):</strong>
+  which formalizes the perception&ndash;distortion tradeoff.</p>
+  <p><strong>Learning reflection (100&ndash;150 words):</strong>
   Before working on this section, I assumed a higher PSNR score always meant a cleaner, better-restored image.
   Through this project, I learned that pixel-level metrics like MSE and PSNR can favor over-smoothed results
-  that lose fine texture, whereas perceptual metrics like SSIM and LPIPS—and speech metrics like PESQ and STOI—capture
-  qualities closer to human perception. Building the task–metric comparison also showed me that no single metric
+  that lose fine texture, whereas perceptual metrics like SSIM and LPIPS&mdash;and speech metrics like PESQ and STOI&mdash;capture
+  qualities closer to human perception. Building the task&ndash;metric comparison also showed me that no single metric
   fits every restoration task or medium. Writing this page taught me to connect evaluation criteria directly to AI
   image restoration, audio denoising, and video restoration rather than treating numbers in isolation. Checking the
   primary papers and standards helped me verify each metric's scope and avoid overclaiming what a score proves.</p>
@@ -389,7 +412,7 @@
 <h2>AI and Source Use</h2>
 <div class="info-box">
 <p>
-  I used Gemini (an AI assistant) to structure the Week 2 and Week 3 sections, refine the English technical
+  I used Gemini and Claude (AI assistants) to structure the Week 2 and Week 3 sections, refine the English technical
   explanations and reflection, draft the comparison table and annotated resource list, and adapt the layout to
   our group's shared HTML/CSS template and inline SVG diagram. I personally reviewed the text, checked the
   links and citations, and verified that the content aligns with our course scope. AI output was not used as a
@@ -401,8 +424,8 @@
 </main>
 
 <footer>
-  © [謝睿涵] ([1140451]) — Group [2]. Diagram original unless credited.<br>
-  Introduction to Multimedia Communications — Final Group Project | Group 02
+  &copy; 謝睿涵 (1140451) &mdash; Group 2. Diagram original unless credited.<br>
+  Introduction to Multimedia Communications &mdash; Final Group Project | Group 02
 </footer>
 
 </body>
