@@ -28,46 +28,36 @@
     }
 
     nav {
-      background-color: #0f172a;
-      padding: 0.85rem 1.5rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      line-height: 1.6;
+      background: #1e3a8a;
+      padding: 1rem 5%;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-    }
-
-    .nav-container {
-      max-width: 1050px;
-      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      align-items: center;
+      gap: 1rem;
     }
+    nav .brand { color: #fff; font-weight: 700; font-size: 1.1rem; text-decoration: none; }
+    nav .brand:hover { color: #fff; text-decoration: none; }
+    nav .links { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+    nav .links a { color: #e2e8f0; text-decoration: none; font-size: 0.9rem; padding: 0.3rem 0.6rem; border-radius: 4px; }
+    nav .links a:hover, nav .links a.active { background: #2563eb; color: #fff; text-decoration: none; }
 
-    .nav-brand { color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none; }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .nav-links a {
-      color: #cbd5e1;
-      text-decoration: none;
-      font-size: 0.88rem;
-      padding: 0.35rem 0.65rem;
-      border-radius: 6px;
-      transition: all 0.2s;
-    }
-    .nav-links a:hover { background-color: rgba(255,255,255,0.1); color: #ffffff; }
-    .nav-links a.active { background-color: var(--accent); color: #ffffff; font-weight: 600; }
-
-    header.hero {
-      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #2563eb 100%);
-      color: #ffffff;
-      padding: 2.75rem 1.5rem;
+    header {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      line-height: 1.6;
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      color: #fff;
+      padding: 4rem 5%;
       text-align: center;
-      margin-bottom: 2rem;
+      margin-bottom: 2.5rem;
     }
-    header.hero h1 { font-size: 2.05rem; margin-bottom: 0.5rem; }
-    header.hero p { font-size: 1rem; color: #dbeafe; max-width: 720px; margin: 0 auto; }
+    header h1 { font-size: 2.2rem; margin-bottom: 0.8rem; }
+    header p { font-size: 1.05rem; opacity: 0.9; max-width: 700px; margin: 0 auto; }
 
     main { max-width: 960px; margin: 0 auto 4rem auto; padding: 0 1.25rem; }
 
@@ -128,29 +118,26 @@
 
     @media (max-width: 640px) {
       section.card { padding: 1.25rem; }
-      header.hero h1 { font-size: 1.65rem; }
     }
   </style>
 </head>
 <body>
 
   <nav>
-    <div class="nav-container">
-      <a href="index.html" class="nav-brand">Multimedia Denoising Hub</a>
-      <div class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="page1.html">1. Noise</a>
-        <a href="page2.html">2. Traditional</a>
-        <a href="page3.html">3. AI Restoration</a>
-        <a href="page4.html">4. Audio</a>
-        <a href="1140328video-denoising.html">5. Video</a>
-        <a href="page6.html">6. Evaluation</a>
-        <a href="resources.html" class="active">Resource Library</a>
-      </div>
+    <a href="index.html" class="brand">Multimedia Team 02</a>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="page1.html">1. Noise</a>
+      <a href="page2.html">2. Traditional</a>
+      <a href="page3.html">3. AI Restoration</a>
+      <a href="page4.html">4. Audio</a>
+      <a href="1140328video-denoising.html">5. Video</a>
+      <a href="page6.html">6. Evaluation</a>
+      <a href="resources.html" class="active">Resource Library</a>
     </div>
   </nav>
 
-  <header class="hero">
+  <header>
     <h1>Shared Resource Library</h1>
     <p>A curated, deduplicated directory of textbooks, foundational research papers, technical standards, and software documentation supporting all six sections of Group 02's Multimedia Denoising &amp; Restoration hub.</p>
   </header>
@@ -158,53 +145,53 @@
   <main>
     <!-- Section 1 -->
     <section class="card">
-      <h2>Section 1: Multimedia Noise and Degradation <span class="badge">Used in Page 1</span></h2>
+      <h2>Section 1: Multimedia Noise and Degradation <a href="page1.html" class="badge">View Page 1 &rarr;</a></h2>
 
       <div class="res-item">
         <div class="res-title">1. Gonzalez, R. C., &amp; Woods, R. E. — "Digital Image Processing" (4th ed.)</div>
-        <div class="res-meta">Textbook, Pearson, 2018 &bull; ISBN: 978-0-13-335672-4</div>
+        <div class="res-meta">Textbook, Pearson, 2018 &bull; ISBN: 978-0-13-335672-4 &bull; <a href="https://www.imageprocessingplace.com/" target="_blank" rel="noopener">Book Website</a></div>
         <div class="res-desc">Establishes the image degradation model \(g = H(f) + n\) and compares probability density functions of standard noise distributions (Chapter 5).</div>
       </div>
 
       <div class="res-item">
         <div class="res-title">2. Foi, A., Trimeche, M., Katkovnik, V., &amp; Egiazarian, K. — "Practical Poissonian-Gaussian Noise Modeling and Fitting for Single-Image Raw-Data"</div>
-        <div class="res-meta">Journal Paper, IEEE Transactions on Image Processing 17(10), 2008 &bull; DOI: <a href="https://doi.org" target="_blank" rel="noopener">10.1109/TIP.2008.2001399</a></div>
+        <div class="res-meta">Journal Paper, IEEE Transactions on Image Processing 17(10), 2008 &bull; DOI: 10.1109/TIP.2008.2001399 &bull; <a href="https://doi.org/10.1109/TIP.2008.2001399" target="_blank" rel="noopener">DOI Link</a></div>
         <div class="res-desc">Demonstrates why real camera sensor noise is signal-dependent (combining photon shot Poisson noise and thermal Gaussian noise).</div>
       </div>
 
       <div class="res-item">
         <div class="res-title">3. International Telecommunication Union — ITU-T Recommendation T.81 (JPEG)</div>
-        <div class="res-meta">Technical Standard, 1992 &bull; <a href="https://itu.int" target="_blank" rel="noopener">ITU-T T.81 Official Standard</a></div>
+        <div class="res-meta">Technical Standard, 1992 &bull; <a href="https://www.itu.int/rec/T-REC-T.81" target="_blank" rel="noopener">ITU-T T.81 Official Standard</a></div>
         <div class="res-desc">Defines 8&times;8 block DCT and quantization tables, explaining the physical origin of JPEG blocking and ringing compression artifacts.</div>
       </div>
 
       <div class="res-item">
         <div class="res-title">4. Ponomarenko, N., et al. — "Image database TID2013: Peculiarities, results and perspectives"</div>
-        <div class="res-meta">Journal Paper &amp; Dataset, Signal Processing: Image Communication 30, 2015 &bull; DOI: <a href="https://doi.org" target="_blank" rel="noopener">10.1016/j.image.2014.10.009</a> &bull; <a href="http://ponomarenko.info" target="_blank" rel="noopener">TID2013 Dataset</a></div>
+        <div class="res-meta">Journal Paper &amp; Dataset, Signal Processing: Image Communication 30, 2015 &bull; DOI: 10.1016/j.image.2014.10.009 &bull; <a href="https://doi.org/10.1016/j.image.2014.10.009" target="_blank" rel="noopener">DOI Link</a> &bull; <a href="https://ponomarenko.info/tid2013.htm" target="_blank" rel="noopener">TID2013 Dataset</a></div>
         <div class="res-desc">Provides a benchmark catalogue of 24 distortion types (noise, blur, compression, transmission errors) across 5 severity levels with human visual ratings.</div>
       </div>
 
       <div class="res-item">
         <div class="res-title">5. Cambridge in Colour — "Digital Camera Image Noise" (Parts 1 &amp; 2)</div>
-        <div class="res-meta">Online Tutorial &bull; <a href="https://cambridgeincolour.com" target="_blank" rel="noopener">Cambridge in Colour Tutorial</a></div>
+        <div class="res-meta">Online Tutorial &bull; <a href="https://www.cambridgeincolour.com/tutorials/image-noise.htm" target="_blank" rel="noopener">Cambridge in Colour Tutorial</a></div>
         <div class="res-desc">Visually illustrates how camera ISO, exposure time, and shadow brightness influence visible luminance and chrominance noise in real photographs.</div>
       </div>
 
       <div class="res-item">
         <div class="res-title">6. scikit-image Development Team — "skimage.util.random_noise" Documentation</div>
-        <div class="res-meta">Software Documentation &bull; <a href="https://scikit-image.org" target="_blank" rel="noopener">scikit-image API Reference</a></div>
+        <div class="res-meta">Software Documentation &bull; <a href="https://scikit-image.org/docs/stable/api/skimage.util.html#skimage.util.random_noise" target="_blank" rel="noopener">scikit-image API Reference</a></div>
         <div class="res-desc">Details mathematical parameterization for simulating Gaussian, Poisson, salt-and-pepper, and speckle noise in Python.</div>
       </div>
 
       <div class="res-item">
         <div class="res-title">7. Hasinoff, S. W., et al. (Google) — "Burst photography for high dynamic range and low-light imaging on mobile cameras"</div>
-        <div class="res-meta">Research Paper, ACM SIGGRAPH Asia 2016 &bull; <a href="https://research.google" target="_blank" rel="noopener">Google Research Page</a></div>
+        <div class="res-meta">Research Paper, ACM SIGGRAPH Asia 2016 &bull; <a href="https://research.google/pubs/burst-photography-for-high-dynamic-range-and-low-light-imaging-on-mobile-cameras/" target="_blank" rel="noopener">Google Research Page</a></div>
         <div class="res-desc">Shows how real mobile camera pipelines suppress low-light sensor noise by aligning and merging multi-frame bursts.</div>
       </div>
 
       <div class="res-item">
         <div class="res-title">8. Dong, C., Deng, Y., Loy, C. C., &amp; Tang, X. — "Compression Artifacts Reduction by a Deep Convolutional Network" (ARCNN)</div>
-        <div class="res-meta">Research Paper, IEEE ICCV 2015 &bull; <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv:1504.06993</a></div>
+        <div class="res-meta">Research Paper, IEEE ICCV 2015 &bull; arXiv:1504.06993 &bull; <a href="https://arxiv.org/abs/1504.06993" target="_blank" rel="noopener">arXiv Link</a></div>
         <div class="res-desc">Formulates JPEG blocking and ringing artifact removal as an end-to-end restoration problem with visual before-and-after examples.</div>
       </div>
     </section>
