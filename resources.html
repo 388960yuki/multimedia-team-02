@@ -339,42 +339,48 @@
     </section>
     <!-- Section 6 -->
     <section class="card">
-      <h2>Section 6: Quality Evaluation &amp; System Trade-offs <span class="badge">Used in Page 6</span></h2>
+      <h2>Section 6: Restoration Quality and Applications <a href="page6.html" class="badge">View Page 6 &rarr;</a></h2>
 
       <div class="res-item">
         <div class="res-title">1. Wang, Z., Bovik, A. C., Sheikh, H. R., &amp; Simoncelli, E. P. — "Image Quality Assessment: From Error Visibility to Structural Similarity"</div>
-        <div class="res-meta">Journal Paper, IEEE Transactions on Image Processing 13(4), 2004 &bull; DOI: <a href="https://doi.org" target="_blank" rel="noopener">10.1109/TIP.2003.819861</a></div>
-        <div class="res-desc">Introduces Structural Similarity Index (SSIM) comparing luminance, contrast, and structure rather than raw pixel-wise MSE differences.</div>
+        <div class="res-meta">Journal Paper, IEEE Transactions on Image Processing, 13(4), 2004 &bull; DOI: 10.1109/TIP.2003.819861 &bull; <a href="https://doi.org/10.1109/TIP.2003.819861" target="_blank" rel="noopener">DOI Link</a></div>
+        <div class="res-desc">Introduces the Structural Similarity Index (SSIM), comparing luminance, contrast, and structure instead of raw pixel differences.</div>
       </div>
 
       <div class="res-item">
-        <div class="res-title">2. Zhang, R., Isola, P., Efros, A. A., Shechtman, E., &amp; Wang, O. — "The Unreasonable Effectiveness of Deep Features as a Perceptual Metric" (LPIPS)</div>
-        <div class="res-meta">Conference Paper, IEEE/CVF CVPR 2018 &bull; DOI: <a href="https://doi.org" target="_blank" rel="noopener">10.1109/CVPR.2018.00068</a> &bull; <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv:1801.03924</a></div>
-        <div class="res-desc">Demonstrates how pretrained deep CNN feature distances align closely with human visual perception and overcome the blur bias of PSNR.</div>
+        <div class="res-title">2. Zhang, R., Isola, P., Efros, A. A., Shechtman, E., &amp; Wang, O. — "The Unreasonable Effectiveness of Deep Features as a Perceptual Metric"</div>
+        <div class="res-meta">Conference Paper, IEEE/CVF CVPR, 2018 &bull; DOI: 10.1109/CVPR.2018.00068 &bull; <a href="https://arxiv.org/abs/1801.03924" target="_blank" rel="noopener">arXiv Link</a></div>
+        <div class="res-desc">Proposes LPIPS, which uses pretrained deep network features to measure perceptual similarity and overcome the blur bias of PSNR.</div>
       </div>
 
       <div class="res-item">
-        <div class="res-title">3. International Telecommunication Union — ITU-T Recommendation P.862: "Perceptual evaluation of speech quality (PESQ)"</div>
-        <div class="res-meta">Technical Standard, 2001 &bull; <a href="https://itu.int" target="_blank" rel="noopener">ITU-T P.862 Official Standard</a></div>
-        <div class="res-desc">Standardizes perceptual audio quality scoring (PESQ) mapping objective signal distortions to subjective Mean Opinion Scores (MOS).</div>
+        <div class="res-title">3. International Telecommunication Union — "ITU-T Recommendation P.862: Perceptual Evaluation of Speech Quality (PESQ)"</div>
+        <div class="res-meta">Technical Standard, 2001 &bull; <a href="https://www.itu.int/rec/T-REC-P.862" target="_blank" rel="noopener">ITU-T Official Page</a></div>
+        <div class="res-desc">Defines the PESQ standard that maps objective signal distortions to predicted subjective Mean Opinion Scores for speech.</div>
       </div>
 
       <div class="res-item">
-        <div class="res-title">4. Taal, C. H., Hendriks, R. C., Heusdens, R., &amp; Jensen, J. — "An Algorithm for Intelligibility Prediction of Time-Frequency Weighted Noisy Speech" (STOI)</div>
-        <div class="res-meta">Journal Paper, IEEE Transactions on Audio, Speech, and Language Processing 19(7), 2011 &bull; DOI: <a href="https://doi.org" target="_blank" rel="noopener">10.1109/TASL.2011.2114881</a></div>
-        <div class="res-desc">Introduces Short-Time Objective Intelligibility (STOI) for evaluating whether denoised speech words remain clear and understandable.</div>
+        <div class="res-title">4. Taal, C. H., Hendriks, R. C., Heusdens, R., &amp; Jensen, J. — "An Algorithm for Intelligibility Prediction of Time–Frequency Weighted Noisy Speech"</div>
+        <div class="res-meta">Journal Paper, IEEE Transactions on Audio, Speech, and Language Processing, 19(7), 2011 &bull; DOI: 10.1109/TASL.2011.2114881 &bull; <a href="https://doi.org/10.1109/TASL.2011.2114881" target="_blank" rel="noopener">DOI Link</a></div>
+        <div class="res-desc">Presents the STOI metric, showing that speech intelligibility is distinct from overall audio naturalness after denoising.</div>
       </div>
 
       <div class="res-item">
         <div class="res-title">5. Blau, Y., &amp; Michaeli, T. — "The Perception-Distortion Tradeoff"</div>
-        <div class="res-meta">Conference Paper, IEEE/CVF CVPR 2018 &bull; DOI: <a href="https://doi.org" target="_blank" rel="noopener">10.1109/CVPR.2018.00652</a> &bull; <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv:1711.06077</a></div>
-        <div class="res-desc">Proves mathematically why minimizing pixel-wise distortion (high PSNR) and maximizing perceptual realism cannot be simultaneously optimized.</div>
+        <div class="res-meta">Conference Paper, IEEE/CVF CVPR, 2018 &bull; DOI: 10.1109/CVPR.2018.00652 &bull; <a href="https://arxiv.org/abs/1711.06077" target="_blank" rel="noopener">arXiv Link</a></div>
+        <div class="res-desc">Proves theoretically that minimizing distortion (high PSNR) and maximizing perceptual realism cannot both be optimized at once.</div>
       </div>
 
       <div class="res-item">
-        <div class="res-title">6. scikit-image Development Team — "Module: metrics (mean_squared_error, peak_signal_noise_ratio, structural_similarity)"</div>
-        <div class="res-meta">Software Documentation &bull; <a href="https://scikit-image.org" target="_blank" rel="noopener">scikit-image Metrics API</a></div>
-        <div class="res-desc">Provides exact equations, parameter specifications (such as <code>data_range</code> and window size), and implementation details for MSE, PSNR, and SSIM.</div>
+        <div class="res-title">6. scikit-image Development Team — "Module: metrics — scikit-image Documentation"</div>
+        <div class="res-meta">Official Scientific Python Library Documentation &bull; <a href="https://scikit-image.org/docs/stable/api/skimage.metrics.html" target="_blank" rel="noopener">scikit-image Official API</a></div>
+        <div class="res-desc">Provides formulas and implementation notes for computing MSE, PSNR, and SSIM, including parameters such as <code>data_range</code>.</div>
+      </div>
+
+      <div class="res-item">
+        <div class="res-title">7. Li, Z., Aaron, A., Katsavounidis, I., Moorthy, A., &amp; Manohara, M. (Netflix) — "Toward a Practical Perceptual Video Quality Metric"</div>
+        <div class="res-meta">Netflix TechBlog Article, 2016 &bull; <a href="https://netflixtechblog.com/toward-a-practical-perceptual-video-quality-metric-653f208b9652" target="_blank" rel="noopener">Netflix TechBlog</a></div>
+        <div class="res-desc">Describes VMAF, which combines quality features and temporal motion cues to predict perceptual video quality in streaming.</div>
       </div>
     </section>
   </main>
